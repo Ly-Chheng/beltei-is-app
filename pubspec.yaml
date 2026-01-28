@@ -1,0 +1,148 @@
+name: beltei_is_app
+description: "BELTEI IS App"
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.1 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+    
+  cupertino_icons: ^1.0.6
+  get: ^4.6.6  #State management
+  http: ^1.2.1  #Http Request Api
+  firebase_core: ^4.3.0
+  firebase_remote_config: ^6.1.3
+  firebase_storage: ^13.0.5 # Firebase Storage // using
+  firebase_auth: ^6.1.3 # Firebase Auth // using
+  google_sign_in: ^7.2.0 # Google Sign In // using
+  get_storage: ^2.1.1
+  flutter_dotenv: ^6.0.0
+  intl: ^0.20.2
+  flutter_secure_storage: ^10.0.0
+  encrypt: ^5.0.3
+  package_info_plus: ^9.0.0
+  carousel_slider: ^5.0.0 # Carousel slider // using
+  pinput: ^6.0.1  # Pin Put for OTP verication // using
+  google_nav_bar: ^5.0.7 # Bottom Navigation // using
+  percent_indicator: ^4.2.4 # Progress Indicator // using
+  video_player: ^2.9.3 # Video Player // using
+  flick_video_player: ^0.9.0 # Flick Video Player for controll video (eg, sound, seek, playback ...) // using
+  table_calendar: ^3.2.0 # Table Calendar // using
+  lottie: ^3.3.2 # Lottie // using
+  share_plus: ^12.0.0 # Share Plus  // not yet using
+  shimmer: ^3.0.0 # Shimmer // using
+  flutter_rating: ^2.0.2 # Rating // using
+  photo_view: ^0.15.0 # Photo View // using
+  image_picker: ^1.1.2 # Image Picker // using
+  flutter_image_compress: ^2.4.0 # Image Compress // using
+  image_cropper: ^11.0.0 # Image Cropper // using
+  flutter_local_notifications: ^19.2.1  #use for alarm // using
+  timezone: ^0.10.0 #use for alarm //  using
+  flutter_timezone: ^5.0.1 # use for alarm // using
+  webview_flutter: ^4.10.0 # Webview Flutter // using
+  url_launcher: ^6.3.1  #use for open url
+  cached_network_image: ^3.4.1 # Cached Network Image // using
+  device_info_plus: ^12.1.0 # Device Info Plus // using
+  upgrader: ^12.1.0
+  flutter_pdfview: ^1.4.1
+  path_provider: ^2.1.5
+  google_maps_flutter: ^2.12.3
+  marquee: ^2.3.0
+  dio: ^5.9.0
+  flutter_tts: ^4.2.3 # use for text to speech // using
+  firebase_app_check: ^0.4.1+3
+  flutter_native_splash: ^2.4.7
+  app_links: ^7.0.0 # use for deeplink
+  connectivity_plus: ^7.0.0 # use for check connection
+  audioplayers: ^6.5.1 # use for audio player
+  youtube_player_iframe: ^5.2.2
+  latext: ^0.5.1
+  chewie: ^1.13.0
+
+# -------------------------------------------------
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+# -------------------------------------------------
+
+flutter_native_splash:
+  color: "#43A1D7" # background color
+  image: "assets/icons/logo_app.png"
+  image_ios: "assets/icons/app_logo.png" # ios image
+  
+  android_12:
+    color: "#43A1D7" # background color
+    image: "assets/icons/logo_app.png" # android image
+
+# -------------------------------------------------
+
+# The following section is specific to Flutter packages.
+flutter:
+  # the material Icons class.
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/fonts/
+    - assets/icons/
+    - assets/images/
+    - assets/images/home/
+    - assets/images/language/
+    - assets/images/bottomTab/
+    - assets/images/menus/
+    - assets/images/others/
+    - assets/images/auth/
+    - assets/images/payment/
+    - assets/images/quiz/
+    - .env
+
+
+# -------------------------------------------------
+
+  fonts:
+  
+    # Satoshi Font
+    - family: Poppins-Regular
+      fonts:
+        - asset: assets/fonts/Satoshi-Medium.ttf
+
+    - family: Poppins-Medium
+      fonts:
+        - asset: assets/fonts/Satoshi-Bold.ttf
+
+    - family: Poppins-Bold
+      fonts:
+        - asset: assets/fonts/Satoshi-Bold.ttf
+        
+    # Battambang Pro Font
+    - family: Battambang-Regular
+      fonts:
+        - asset: assets/fonts/Battambang-Regular.ttf
+
+    - family: Battambang-Medium
+      fonts:
+        - asset: assets/fonts/Battambang-Bold.ttf
+
+    - family: Battambang-Bold
+      fonts:
+        - asset: assets/fonts/Battambang-Bold.ttf
+      
+    # Chinese Font
+    - family: NotoSansSC-Regular
+      fonts:
+        - asset: assets/fonts/NotoSansSC-Regular.ttf
+
+    - family: NotoSansSC-Medium
+      fonts:
+        - asset: assets/fonts/NotoSansSC-Medium.ttf
+
+    - family: NotoSansSC-Bold
+      fonts:
+        - asset: assets/fonts/NotoSansSC-SemiBold.ttf
+

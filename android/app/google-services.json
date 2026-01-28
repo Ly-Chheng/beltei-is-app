@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "311406075078",
+    "firebase_url": "https://beltei-is-a6b8c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "beltei-is-a6b8c",
+    "storage_bucket": "beltei-is-a6b8c.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:311406075078:android:bd3a01aa35e4e72bc60bc7",
+        "android_client_info": {
+          "package_name": "com.rnbelteiis"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "311406075078-0epjv8btqjg1cllmouaioefd9qicf9bh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzHAQmpJz-J06k30Jr_OV7ISvoyZ4QJkI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "311406075078-0epjv8btqjg1cllmouaioefd9qicf9bh.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "311406075078-6fqkvk6m8kp7bv14bpus85162cf9h238.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.reactjs.native.rnbis"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

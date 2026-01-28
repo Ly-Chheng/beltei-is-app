@@ -1,0 +1,8 @@
+@baseUrl = https://demo.beltei.org/api/v1/info/
+@token = eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwiaWRfY2FyZCI6IjAwMDEzIiwidGltZSI6MTc0NjY2ODE4MH0.ySR5drSSqV-J8rC7ORt8Hs2wMvQs-rb1c1gbW3JcRU0
+
+###
+POST  {{baseUrl}}view
+Content-Type: application/json
+Accept: application/json
+Authorization-Token: {{token}}

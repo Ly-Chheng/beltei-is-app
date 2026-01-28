@@ -1,0 +1,47 @@
+import 'dart:io';
+import 'package:beltei_is_app/utils/app_color.dart';
+import 'package:flutter/material.dart';
+import 'package:beltei_is_app/utils/app_fonts.dart';
+
+AppBar customAppBar({
+  required String title,
+  final Color? backgroundColor,
+  final Color? leadingColor,
+  final Color? titleColor,
+  final Widget? leading,
+  List<Widget>? actions,
+  required BuildContext context,
+  final bool isLeading = true,
+  void Function()? onTap,
+}) {
+  return AppBar(
+    centerTitle: false,
+    backgroundColor: backgroundColor ?? AppColor().primaryColor,
+    title: Text(
+      title,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        color: AppColor().lightCard,
+        fontSize: AppFontSize(context).subTitleSize,
+        fontFamily: AppFontStyle().fontBold,
+      ),
+    ),
+    automaticallyImplyLeading: false,
+    scrolledUnderElevation: 2,
+    shadowColor: AppTheme().cardTheme,
+    elevation: 2,
+    leading: isLeading
+        ? GestureDetector(
+            onTap: onTap ??
+                () {
+                  Navigator.pop(context);
+                },
+            child: Icon(
+              Platform.isAndroid ? Icons.arrow_back : Icons.arrow_back_ios,
+              color: leadingColor ?? Colors.white,
+            ),
+          )
+        : leading,
+    actions: actions,
+  );
+}
