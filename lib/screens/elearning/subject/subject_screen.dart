@@ -1,7 +1,6 @@
 import 'package:beltei_is_app/configs/globle_config.dart';
 import 'package:beltei_is_app/controllers/elearning/subject/subject_controller.dart';
 import 'package:beltei_is_app/models/elearning/subject/subject_model.dart';
-import 'package:beltei_is_app/screens/auth/sign_in_screen.dart';
 import 'package:beltei_is_app/screens/elearning/lessons/lesson_screen.dart';
 import 'package:beltei_is_app/screens/elearning/payment/buy_course_screen.dart';
 import 'package:beltei_is_app/screens/elearning/subject/widget/subject_screen_loading_widget.dart';
@@ -128,7 +127,7 @@ class _SubjectScreenState extends State<SubjectScreen> {
                                         color: AppColor().dangerColor,
                                         onTapConfirm: () async {
                                           Get.back();
-                                          Get.to(() => SignInScreen(fromMyLearning: true));
+                                          // Get.to(() => SignInScreen(fromMyLearning: true));
                                         },
                                       );
                                     } else {

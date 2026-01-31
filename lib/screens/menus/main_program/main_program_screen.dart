@@ -47,17 +47,13 @@ class _MainProgramScreenState extends State<MainProgramScreen> {
         final data = mainProgramController.mainProgramList.value.data;
         final statusCode = mainProgramController.mainProgramList.value.code;
 
-        // ✅ show loading ONLY if loading & no cached data
         if (mainProgramController.mainProgramsIsLoading.value && data == null) {
           return mainProgramShimmerLoader(context);
         }
 
-        // ✅ no data
         if (statusCode == 404 || data == null || data.isEmpty) {
           return Expanded(child: noDataWidget(context));
         }
-        // if (data == null) return mainProgramShimmerLoader(context);
-        // if (statusCode == 404) return Expanded(child: noDataWidget(context));
         return RefreshIndicator(
           onRefresh: _refresh,
           backgroundColor: AppColor().primaryColor,
@@ -186,6 +182,7 @@ class _MainProgramScreenState extends State<MainProgramScreen> {
                   ),
                 );
               }),
+              SizedBox(height: 100),
             ],
           ),
         );

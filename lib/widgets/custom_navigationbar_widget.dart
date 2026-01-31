@@ -1,102 +1,81 @@
-import 'package:beltei_is_app/utils/app_color.dart';
-import 'package:beltei_is_app/utils/app_fonts.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:google_nav_bar/google_nav_bar.dart';
+import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
+import 'package:flutter_svg/svg.dart';
 
-Container customNavigationBar({
-  final List<BottomNavigationBarItem>? items,
+AnimatedBottomNavigationBar customNavigationBar({
   required final int currentIndex,
-  final Color? selectedItemColor,
   required BuildContext context,
-  final Color? unselectedItemColor,
-  final void Function(int)? onTap,
-  final String? profileUser,
+  required final Function(int) onTap,
 }) {
-  final isTablet = context.isTablet;
-  final isSmallWidth = MediaQuery.of(context).size.width <= 360;
-  return Container(
-    padding: EdgeInsets.only(left: 15.0, right: 15.0, top: 10, bottom: 10),
-    decoration: BoxDecoration(
-      color: Theme.of(context).shadowColor,
-      border: Border(
-        top: BorderSide(
-          color: Theme.of(context).highlightColor.withOpacity(.5),
-          width: 1.0,
-        ),
-      ),
-    ),
-    child: SafeArea(
-      child: GNav(
-        mainAxisAlignment: isTablet ? MainAxisAlignment.spaceEvenly : MainAxisAlignment.spaceBetween,
-        gap: isSmallWidth ? 8 : 12,
-        iconSize: isSmallWidth ? 20 : 24,
-        padding: EdgeInsets.symmetric(horizontal: isSmallWidth ? 12 : 20, vertical: isSmallWidth ? 5 : 10),
-        duration: Duration(milliseconds: 400),
-        tabBackgroundColor: Theme.of(context).primaryColor.withOpacity(0.1),
-        backgroundColor: Theme.of(context).shadowColor,
-        textStyle: TextStyle(
-          fontFamily: AppFontStyle().fontRegular,
-          fontSize: AppFontSize(context).normalTextSize,
-          color: AppColor().primaryColor,
-        ),
-        tabs: [
-          GButton(
-            leading: SizedBox(
-              width: isSmallWidth ? 20 : 26,
-              height: isSmallWidth ? 20 : 26,
-              child: currentIndex == 0 ? Image.asset("assets/images/bottomTab/home.png") : Image.asset("assets/images/bottomTab/home-outline.png"),
-            ),
-            icon: Icons.home,
-            text: 'home'.tr,
+  return AnimatedBottomNavigationBar.builder(
+    itemCount: 3,
+    tabBuilder: (int index, bool isActive) {
+      if (index == 1) {
+        return Center(
+          child: CenterNotchSvg(
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           ),
-          GButton(
-            leading: SizedBox(
-              width: isSmallWidth ? 20 : 26,
-              height: isSmallWidth ? 20 : 26,
-              child: currentIndex == 1 ? Image.asset("assets/images/bottomTab/book.png") : Image.asset("assets/images/bottomTab/book-outline.png"),
-            ),
-            icon: Icons.home,
-            text: 'my_learning'.tr,
-          ),
-          GButton(
-            leading: SizedBox(
-              width: isSmallWidth ? 20 : 26,
-              height: isSmallWidth ? 20 : 26,
-              child: profileUser == null
-                  ? CircularProgressIndicator(
-                      strokeCap: StrokeCap.round,
-                      valueColor: AlwaysStoppedAnimation<Color>(AppColor().primaryColor),
-                      strokeWidth: 4,
-                      strokeAlign: -1,
-                    )
-                  : profileUser.isNotEmpty && profileUser != ''
-                      ? Container(
-                          clipBehavior: Clip.antiAlias,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(100),
-                            color: AppColor().primaryColor.withOpacity(0.2),
-                            border: Border.all(color: AppTheme().borderTheme, width: 1, strokeAlign: BorderSide.strokeAlignOutside),
-                          ),
-                          child: Image.network(
-                            profileUser,
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) => Image.asset(
-                              'assets/images/others/user_profile.jpg',
-                              fit: BoxFit.cover,
-                            ),
-                          ))
-                      : currentIndex == 2
-                          ? Image.asset("assets/images/bottomTab/more.png")
-                          : Image.asset("assets/images/bottomTab/more-outline.png"),
-            ),
-            icon: Icons.home,
-            text: 'more'.tr,
-          ),
+        );
+      }
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          _buildCustomIcon(index == 0 ? 0 : 2, isActive, context),
         ],
-        selectedIndex: currentIndex,
-        onTabChange: onTap,
-      ),
-    ),
+      );
+    },
+    activeIndex: currentIndex,
+    onTap: onTap,
+
+    /// IMPORTANT
+    gapLocation: GapLocation.none,
+    notchSmoothness: NotchSmoothness.softEdge,
+    notchMargin: 0,
+    scaleFactor: 0.0, // no icon scaling
+    leftCornerRadius: 20,
+    rightCornerRadius: 20,
+    backgroundColor: Theme.of(context).shadowColor,
+    splashColor: Colors.transparent,
+    splashRadius: 0,
   );
+}
+
+Widget _buildCustomIcon(int index, bool isActive, BuildContext context) {
+  String iconPath = "";
+  if (index == 0) iconPath = isActive ? "assets/images/bottomTab/home.png" : "assets/images/bottomTab/home-outline.png";
+  if (index == 2) iconPath = isActive ? "assets/images/bottomTab/more.png" : "assets/images/bottomTab/more-outline.png";
+
+  return Image.asset(iconPath, fit: BoxFit.contain, width: 26, height: 26);
+}
+
+class CenterNotchSvg extends StatelessWidget {
+  final Color backgroundColor;
+
+  const CenterNotchSvg({super.key, required this.backgroundColor});
+
+  @override
+  Widget build(BuildContext context) {
+    final hexColor = '#${backgroundColor.value.toRadixString(16).substring(2)}';
+    return SizedBox(
+      width: 120,
+      height: 55,
+      child: SvgPicture.string(
+        '''
+          <svg width="110" height="55" viewBox="0 0 100 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M20 0h60v18c0 16.569-13.431 30-30 30-16.569 0-30-13.431-30-30V0z"
+              fill="$hexColor"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M100 0H80v20h.036C80.66 9.26 89.26.66 100 .036V0zM0 0h20v20h-.036C19.34 9.26 10.74.66 0 .036V0z"
+              fill="$hexColor"
+            />
+          </svg>
+        ''',
+      ),
+    );
+  }
 }

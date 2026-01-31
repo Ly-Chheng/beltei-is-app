@@ -3,7 +3,6 @@ import 'package:beltei_is_app/controllers/elearning/lessons/course_document_cont
 import 'package:beltei_is_app/controllers/elearning/lessons/lesson_controller.dart';
 import 'package:beltei_is_app/controllers/elearning/lessons/video_controller.dart';
 import 'package:beltei_is_app/controllers/elearning/quizzes/quiz_controller.dart';
-import 'package:beltei_is_app/controllers/my_learning/favorite/favorite_controller.dart';
 import 'package:beltei_is_app/models/elearning/lessons/course_document_model.dart';
 import 'package:beltei_is_app/models/elearning/lessons/video_lesson_model.dart';
 import 'package:beltei_is_app/models/elearning/quizzes/quiz_lesson_model.dart';
@@ -47,7 +46,6 @@ class _LessonScreenState extends State<LessonScreen> with TickerProviderStateMix
   final _courseDocumentController = Get.put(CourseDocumentController());
   final _quizLessonCon = Get.put(QuizController());
   final videoController = Get.put(VideoController());
-  final favController = Get.put(FavoriteController());
   final accessToken = GlobalConfig.accessToken;
   bool isFavorite = false;
 
@@ -168,36 +166,6 @@ class _LessonScreenState extends State<LessonScreen> with TickerProviderStateMix
     super.dispose();
   }
 
-// HANDLE FAVORITE
-  Future<void> handleFavorite(int subjectId, BuildContext context) async {
-    await favController.addStudentFavorite(subjectId, context);
-    if (favController.addToFavorite.value.code == 200) {
-      setState(() {
-        isFavorite = true;
-      });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          backgroundColor: AppColor().successColor,
-          content: Row(
-            children: [
-              Icon(Icons.favorite, color: AppColor().lightCard),
-              SizedBox(width: 20),
-              Expanded(
-                child: Text(favController.addToFavorite.value.message ?? 'somethingWrong'.tr,
-                    style: TextStyle(
-                      color: AppColor().lightCard,
-                      fontSize: AppFontSize(context).normalTextSize,
-                      fontFamily: AppFontStyle().fontMedium,
-                    )),
-              ),
-            ],
-          ),
-          duration: Duration(seconds: 2),
-        ),
-      );
-    }
-  }
-
   // Move your cleanup logic to a helper method to keep it clean
   void _handleCleanup(BuildContext context) {
     videoController.getVideoPaid();
@@ -236,16 +204,6 @@ class _LessonScreenState extends State<LessonScreen> with TickerProviderStateMix
         appBar: customAppBar(
           title: widget.courseTitle,
           context: context,
-          actions: [
-            accessToken != null && isFavorite == false
-                ? IconButton(
-                    onPressed: () => handleFavorite(widget.courseId, context),
-                    icon: Icon(Icons.favorite_outline),
-                    color: AppColor().lightCard,
-                    iconSize: 28,
-                  )
-                : SizedBox(),
-          ],
         ),
 
         // BODY Section

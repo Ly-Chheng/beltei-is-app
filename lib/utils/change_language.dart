@@ -9,55 +9,55 @@ class ChangeLanguageView extends GetView<ChangeLanguageController> {
 
   @override
   Widget build(BuildContext context) {
-    final isTablet = context.isTablet;
     return GetBuilder<ChangeLanguageController>(
       init: ChangeLanguageController(),
       builder: (controller) {
         return GestureDetector(
           child: Container(
+            width: double.infinity,
+            height: 50,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(12),
-                topRight: Radius.circular(12),
-                bottomLeft: Radius.circular(12),
-                bottomRight: Radius.circular(12),
-              ),
-              color: Theme.of(context).cardColor,
+              border: Border(bottom: BorderSide(color: Theme.of(context).highlightColor, width: 1)),
             ),
-            child: ListTile(
-              contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: isTablet ? 3 : 0),
-              leading: Container(
-                width: isTablet ? 45 : 40,
-                height: isTablet ? 45 : 40,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: AppColor().infoColor.withOpacity(0.5),
-                ),
-                child: Icon(Icons.translate, color: AppColor().lightCard),
-              ),
-              title: Text(
-                'change_language'.tr,
-                style: TextStyle(
-                  fontFamily: AppFontStyle().fontRegular,
-                  fontSize: AppFontSize(context).normalTextSize,
-                  color: AppTheme().textTheme,
-                ),
-              ),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SizedBox(width: 5),
-                  Text(
-                    getLanguageText(Get.locale!),
+            child: Row(
+              children: [
+                Icon(Icons.translate, color: AppColor().secondaryColor, size: 26),
+                const SizedBox(width: 15),
+                Expanded(
+                  child: Text(
+                    'change_language'.tr,
                     style: TextStyle(
                       fontFamily: AppFontStyle().fontRegular,
-                      fontSize: AppFontSize(context).subNormalSize,
-                      color: AppColor().secondaryText,
+                      fontSize: AppFontSize(context).normalTextSize,
+                      color: AppTheme().textTheme,
                     ),
                   ),
-                  Icon(Icons.chevron_right, size: 24, color: AppColor().secondaryText),
-                ],
-              ),
+                ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(100),
+                      child: Image.asset(
+                        getImageLangugae(Get.locale!),
+                        width: 20,
+                        height: 20,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    SizedBox(width: 5),
+                    Text(
+                      getLanguageText(Get.locale!),
+                      style: TextStyle(
+                        fontFamily: AppFontStyle().fontRegular,
+                        fontSize: AppFontSize(context).subNormalSize,
+                        color: AppColor().secondaryText,
+                      ),
+                    ),
+                    Icon(Icons.chevron_right, size: 24, color: AppColor().secondaryText),
+                  ],
+                ),
+              ],
             ),
           ),
           onTap: () {

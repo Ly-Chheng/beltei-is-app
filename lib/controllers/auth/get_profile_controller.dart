@@ -3,9 +3,7 @@ import 'package:beltei_is_app/configs/secure_local_storage.dart';
 import 'package:beltei_is_app/controllers/token_remove_controller.dart';
 import 'package:beltei_is_app/models/auth/get_profile_model.dart';
 import 'package:beltei_is_app/models/auth/login_model.dart';
-import 'package:beltei_is_app/screens/auth/sign_in_screen.dart';
 import 'package:beltei_is_app/services/base_api_service.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class GetProfileController extends GetxController {
@@ -82,9 +80,9 @@ class GetProfileController extends GetxController {
         await GlobalConfig.clearTokens();
 
         // Navigate safely and remove all previous routes
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          Get.offAll(() => SignInScreen(fromMyLearning: false));
-        });
+        // WidgetsBinding.instance.addPostFrameCallback((_) {
+        //   Get.offAll(() => SignInScreen(fromMyLearning: false));
+        // });
 
         isLoading(false);
       } else {

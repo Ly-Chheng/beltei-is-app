@@ -1,4 +1,3 @@
-import 'package:beltei_is_app/controllers/home/main_program_controller.dart';
 import 'package:beltei_is_app/controllers/menus/contacts/contact_controller.dart';
 import 'package:beltei_is_app/controllers/menus/facebook_pages/facebook_pages_controller.dart';
 import 'package:beltei_is_app/controllers/menus/history_location/history_location_controller.dart';
@@ -18,6 +17,5 @@ class AppBinding extends Bindings {
     Get.put(NewsController(), permanent: true);
     Get.put(AboutUsController(), permanent: true);
     Get.put(TermsConditionController(), permanent: true);
-    Get.put(MainProgramController(), permanent: true);
   }
 }

@@ -1,6 +1,6 @@
 // MODAL SUCESS PAY
 import 'package:beltei_is_app/controllers/payments/payment_controller.dart';
-import 'package:beltei_is_app/screens/bottomNavigation/bottom_navigation_bar.dart';
+import 'package:beltei_is_app/screens/bottomTab/bottom_navigation_bar.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
 import 'package:beltei_is_app/widgets/custom_text_button.dart';
@@ -141,8 +141,6 @@ Future showPaymentModal(
                 statusPayment == 'success'
                     ? Get.offAll(
                         () => BottomNavigationBarScreen(
-                          initialIndex: 1,
-                          openDirectly: true,
                           screen: 'my_course',
                         ),
                       )

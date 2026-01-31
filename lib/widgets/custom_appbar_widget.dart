@@ -15,7 +15,7 @@ AppBar customAppBar({
   void Function()? onTap,
 }) {
   return AppBar(
-    centerTitle: false,
+    centerTitle: true,
     backgroundColor: backgroundColor ?? AppColor().primaryColor,
     title: Text(
       title,

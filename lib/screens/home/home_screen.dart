@@ -1,18 +1,10 @@
-import 'package:beltei_is_app/controllers/home/ads_controller.dart';
+import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:beltei_is_app/controllers/home/banner_controller.dart';
-import 'package:beltei_is_app/controllers/home/main_program_controller.dart';
 import 'package:beltei_is_app/models/more/change_language_view_model.dart';
-import 'package:beltei_is_app/screens/elearning/grade/grade_level_screen.dart';
-import 'package:beltei_is_app/screens/menus/contacts/contact_screen.dart';
-import 'package:beltei_is_app/screens/menus/facebook_pages/facebooks_pages_screen.dart';
-import 'package:beltei_is_app/screens/menus/history_location/campuses_screen.dart';
-import 'package:beltei_is_app/screens/menus/job_opportunity/job_opportunity_screen.dart';
-import 'package:beltei_is_app/screens/menus/main_program/main_program_screen.dart';
-import 'package:beltei_is_app/screens/menus/news/news_screen.dart';
+import 'package:beltei_is_app/screens/home/menus_data.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/widgets/custom_view_image.dart';
-import 'package:beltei_is_app/widgets/shimmer_loading_widget.dart';
-import 'package:beltei_is_app/widgets/update_app_widget.dart';
+import 'package:beltei_is_app/widgets/splash_screen_widget.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -33,60 +25,10 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   late final Upgrader upgrader;
-  // Create an instance of BannerController
   final _bannerController = Get.put(BannerController());
-  final _mainprogram = Get.put(MainProgramController());
-  final controller = Get.put(ChangeLanguageController());
-  final _adsController = Get.put(AdsController());
   bool bannerAlert = true;
   int currentIndex = 0;
   RxInt selectIndex = 0.obs;
-
-  List<Map<String, dynamic>> menusTop = [
-    {
-      'label': 'news',
-      'icon': 'assets/images/menus/news.png',
-      'routeName': NewsScreen(),
-    },
-    {
-      'label': 'history_location',
-      'icon': 'assets/images/menus/about.png',
-      'routeName': CampusesScreen(),
-    },
-    {
-      'label': 'main_program',
-      'icon': 'assets/images/menus/main_program.png',
-      'routeName': MainProgramScreen(),
-    },
-    {
-      'label': 'contact',
-      'icon': 'assets/images/menus/contact.png',
-      'routeName': ContactScreen(),
-    },
-  ];
-
-  List<Map<String, dynamic>> menusBottom = [
-    {
-      'label': 'website',
-      'icon': 'assets/images/menus/website.png',
-      'routeName': 'https://www.belteigroup.com.kh/index2.html',
-    },
-    {
-      'label': 'facebook',
-      'icon': 'assets/images/menus/social_media.png',
-      'routeName': FacebooksPagesScreen(),
-    },
-    {
-      'label': 'video_youtube',
-      'icon': 'assets/images/menus/video.png',
-      'routeName': 'https://www.youtube.com/c/BELTEIGROUP',
-    },
-    {
-      'label': 'job_opportunity',
-      'icon': 'assets/images/menus/job_opp.png',
-      'routeName': JobOpportunityScreen(),
-    },
-  ];
 
   @override
   void initState() {
@@ -96,26 +38,8 @@ class _HomeScreenState extends State<HomeScreen> {
       languageCode: 'en',
       durationUntilAlertAgain: Duration.zero,
     );
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-
-    });
-
-
+    WidgetsBinding.instance.addPostFrameCallback((_) async {});
     _bannerController.fetchBanners();
-    Get.find<MainProgramController>().fetchMainProgram();
-  }
-
-  // Update your check function to return a boolean
-  Future<bool> _checkForUpdate() async {
-    await upgrader.initialize();
-
-    if (!mounted) return false;
-
-    if (upgrader.isUpdateAvailable()) {
-      showCustomUpgradeDialog(context, upgrader);
-      // return true;
-    }
-    return false;
   }
 
   @override
@@ -124,30 +48,32 @@ class _HomeScreenState extends State<HomeScreen> {
       // App Bar Block
       appBar: AppBar(
         title: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image.asset(
               'assets/images/home/header.png',
               fit: BoxFit.fill,
-              height: 40,
-            )
+              height: 43,
+            ),
           ],
         ),
         backgroundColor: AppColor().primaryColor,
         automaticallyImplyLeading: false,
         scrolledUnderElevation: 0,
-        shadowColor: AppColor().secondaryText,
+        shadowColor: Colors.black12,
         elevation: 2,
       ),
 
       // BODY BLOCK
       body: Obx(() {
-        final data = _mainprogram.categories.value.data;
-        final statusCode = _mainprogram.categories.value.code;
         final isPortrait = MediaQuery.of(context).orientation == Orientation.portrait;
-        // -------------------- PORTRAIT --------------------
+
+        // =============
+        // PORTRAIT MODE
+        // =============
         if (isPortrait) {
           return Container(
+            padding: EdgeInsets.all(context.isTablet ? 12 : 8),
             constraints: BoxConstraints(
               minHeight: MediaQuery.of(context).size.height,
               maxHeight: MediaQuery.of(context).size.height,
@@ -155,231 +81,44 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                /// ------------------------
-                /// BANNER SLIDER SECTION
-                /// ------------------------
-                bannerSlider(context, currentIndex, isPortrait: isPortrait, setState: (index) {
-                  setState(() {
-                    currentIndex = index;
-                  });
-                }),
-
-                /// ------------------------
-                /// CHANGE LANGUAGE SECTION
-                /// ------------------------
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ...controller.languageList.asMap().entries.map((entry) {
-                        int index = entry.key;
-                        final item = entry.value;
-
-                        return CupertinoButton(
-                          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 6),
-                          child: Column(
-                            children: [
-                              const SizedBox(height: 10),
-                              ClipRRect(
-                                  borderRadius: BorderRadius.circular(2),
-                                  child: Image.asset(
-                                    item['image'],
-                                    width: context.isPhone ? 35 : 50,
-                                    height: context.isPhone ? 22 : 30,
-                                    fit: BoxFit.fill,
-                                  )),
-                              SizedBox(height: 5),
-                              Text(item['name'],
-                                  style: TextStyle(
-                                    fontFamily: item['name'] == 'English' ? 'Poppins-Regular' : 'Battambang-Regular',
-                                    fontSize: AppFontSize(context).smallSize,
-                                    color: AppTheme().textTheme,
-                                    height: 1.2,
-                                    fontFamilyFallback: [item['key'] == 'en' ? 'Poppins-Regular' : 'Battambang-Regular'],
-                                  )),
-                            ],
-                          ),
-                          onPressed: () async {
-                            controller.updateLanguage(controller.langs[index]);
-                            await _mainprogram.fetchMainProgram();
-                          },
-                        );
-                      }),
-                    ],
-                  ),
-                ),
-
-                /// ------------------------
-                /// MENUS SECTION
-                /// ------------------------
-                menusCard(context, menusTop),
-                // Row 2
-                if (data != null)
-                  if (statusCode == 200)
-                    Expanded(
-                      child: Row(
-                        children: [
-                          ...data.map((category) {
-                            final colorValue = Color(int.parse(category.color!.replaceFirst('#', ''), radix: 16) | 0xFF000000).withOpacity(0.5);
-                            return Flexible(
-                              flex: 1,
-                              fit: FlexFit.tight,
-                              child: Container(
-                                decoration: BoxDecoration(
-                                    border: Border.all(
-                                      color: Get.isDarkMode ? AppColor().darkDisableColor.withOpacity(0.2) : AppColor().secondaryText.withOpacity(0.1),
-                                    ),
-                                    color: colorValue.withOpacity(.5)),
-                                child: iconMenusWidget(
-                                  context: context,
-                                  categoryIcon: category.icon ?? 'assets/images/menus/unknown.png',
-                                  categoryTitle: category.title ?? '',
-                                  categoryId: category.id ?? 0,
-                                  onPressed: () => Get.to(() => GradeLevelScreen(categoryId: category.id ?? 0, title: category.title ?? '')),
-                                ),
-                              ),
-                            );
-                          })
-                        ],
-                      ),
-                    ),
-                if (data == null) statusCode == 404 ? SizedBox() : menusLoadingWidget(context),
-                // Row 3
-                menusCard(context, menusBottom)
+                _bannerSlider(context, currentIndex, isPortrait: isPortrait, setState: (index) => setState(() => currentIndex = index)),
+                _buildSlogan(context),
+                _buildChangeLanguage(context),
+                _menusCard(context, menusTop),
+                _menusCard(context, menusMiddle),
+                _menusCard(context, menusBottom),
               ],
             ),
           );
         }
 
-        // -------------------- LANDSCAPE --------------------
+        // ==============
+        // LANDSCAPE MODE
+        // ==============
         return Column(
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                ...controller.languageList.asMap().entries.map((entry) {
-                  int index = entry.key;
-                  final item = entry.value;
-
-                  return CupertinoButton(
-                    padding: const EdgeInsets.only(top: 18, right: 10),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 7.0),
-                      child: Column(
-                        children: [
-                          const SizedBox(width: 10),
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(2),
-                            child: Image.asset(
-                              item['image'],
-                              width: context.isPhone ? 32 : 50,
-                              height: context.isPhone ? 22 : 30,
-                              fit: BoxFit.fill,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(item['name'],
-                              style: TextStyle(
-                                fontFamily: item['name'] == 'English' ? 'Poppins-Regular' : 'Battambang-Regular',
-                                fontSize: AppFontSize(context).smallSize,
-                                color: AppTheme().textTheme,
-                                height: 1.2,
-                                fontFamilyFallback: [item['key'] == 'en' ? 'Poppins-Regular' : 'Battambang-Regular'],
-                              )),
-                        ],
-                      ),
-                    ),
-                    onPressed: () async {
-                      controller.updateLanguage(controller.langs[index]);
-                      await _mainprogram.fetchMainProgram();
-                    },
-                  );
-                }),
-              ],
-            ),
+            const SizedBox(height: 20),
+            _buildChangeLanguage(context),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(18.0),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // BANNER SECTION
                     Expanded(
-                      child: bannerSlider(context, currentIndex, isPortrait: isPortrait, setState: (index) {
-                        setState(() {
-                          currentIndex = index;
-                        });
-                      }),
-                    ),
-                    SizedBox(width: 20),
-                    // MENU SECTION
+                        child: Column(
+                      children: [
+                        _bannerSlider(context, currentIndex, isPortrait: isPortrait, setState: (index) => setState(() => currentIndex = index)),
+                        _buildSlogan(context),
+                      ],
+                    )),
+                    const SizedBox(width: 20),
                     Expanded(
                       child: Column(
                         children: [
-                          // Row 1
-                          menusCard(context, menusTop),
-                          // Row 2
-                          Expanded(
-                            child: Row(
-                              children: [
-                                if (data == null)
-                                  statusCode == 404 ? SizedBox() : menusLoadingWidget(context)
-                                else
-                                  ...data.map((category) {
-                                    final colorValue = Color(int.parse(category.color!.replaceFirst('#', ''), radix: 16) | 0xFF000000).withOpacity(0.5);
-                                    return Flexible(
-                                      flex: 1,
-                                      fit: FlexFit.tight,
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          border: Border.all(
-                                            color: Get.isDarkMode ? AppColor().darkDisableColor.withOpacity(0.2) : AppColor().secondaryText.withOpacity(0.1),
-                                          ),
-                                          color: colorValue,
-                                        ),
-                                        child: CupertinoButton(
-                                          padding: EdgeInsets.zero,
-                                          onPressed: () {
-                                            Get.to(() => GradeLevelScreen(
-                                                  categoryId: category.id ?? 0,
-                                                  title: category.title ?? '',
-                                                ));
-                                          },
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.center,
-                                            children: [
-                                              Image.network(
-                                                category.icon ?? 'assets/images/menus/unknown.png',
-                                                width: context.isPhone ? 48 : 60,
-                                                height: context.isPhone ? 48 : 60,
-                                              ),
-                                              const SizedBox(height: 15),
-                                              Flexible(
-                                                child: Text(
-                                                  category.title!.tr,
-                                                  style: TextStyle(
-                                                    fontFamily: AppFontStyle().fontRegular,
-                                                    fontSize: AppFontSize(context).subNormalSize,
-                                                    color: AppTheme().textTheme,
-                                                  ),
-                                                  textAlign: TextAlign.center,
-                                                  maxLines: 2,
-                                                  overflow: TextOverflow.ellipsis,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    );
-                                  })
-                              ],
-                            ),
-                          ),
-                          // Row 3
-                          menusCard(context, menusBottom),
+                          _menusCard(context, menusTop, isPortrait: false),
+                          _menusCard(context, menusMiddle, isPortrait: false),
+                          _menusCard(context, menusBottom, isPortrait: false),
                         ],
                       ),
                     )
@@ -394,138 +133,52 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-Widget homecourseShimmerLoader(BuildContext context) {
-  final isTablet = context.isTablet;
-  return Column(
-    children: List.generate(4, (index) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          //* Course Card List
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Shimmer.fromColors(
-                baseColor: AppTheme().skeletonbaseColorTheme,
-                highlightColor: AppTheme().skeletonhighlightColorTheme,
-                enabled: true,
-                child: Container(
-                  width: isTablet ? 237 : 140,
-                  height: isTablet ? 22 : 18,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: AppTheme().disableTheme,
-                  ),
-                ),
-              ),
-              Shimmer.fromColors(
-                baseColor: AppTheme().skeletonbaseColorTheme,
-                highlightColor: AppTheme().skeletonhighlightColorTheme,
-                enabled: true,
-                child: Container(
-                  width: isTablet ? 100 : 80,
-                  height: isTablet ? 18 : 14,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: AppTheme().disableTheme,
-                  ),
-                ),
-              ),
-            ],
+/// --------------
+/// SLOGAN SECTION
+/// --------------
+Widget _buildSlogan(BuildContext context) {
+  final languageCode = Get.locale!.languageCode;
+  return Container(
+    alignment: Alignment.center,
+    padding: EdgeInsets.symmetric(horizontal: context.isTablet ? 12 : 8),
+    margin: EdgeInsets.symmetric(vertical: 8),
+    height: context.isTablet ? 50 : 40,
+    width: double.infinity,
+    decoration: BoxDecoration(
+      color: AppColor().primaryColor,
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: DefaultTextStyle(
+      style: getSloganFontStyle(languageCode, context),
+      child: AnimatedTextKit(
+        repeatForever: true,
+        animatedTexts: [
+          FadeAnimatedText(
+            getLocalLang(languageCode),
+            textAlign: TextAlign.center,
+            duration: const Duration(seconds: 8),
+            fadeInEnd: 0.1,
+            fadeOutBegin: 0.9,
           ),
-          SizedBox(height: 20),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                ...List.generate(5, (index) {
-                  return Container(
-                    margin: EdgeInsets.only(right: 12),
-                    width: isTablet ? 255 : 180,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        //* Image with duration overlay
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Shimmer.fromColors(
-                            baseColor: AppTheme().skeletonbaseColorTheme,
-                            highlightColor: AppTheme().skeletonhighlightColorTheme,
-                            enabled: true,
-                            child: Container(
-                              width: isTablet ? 255 : 180,
-                              height: isTablet ? 140 : 105,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                color: AppTheme().disableTheme,
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 8),
-                        //* Course title
-                        Shimmer.fromColors(
-                          baseColor: AppTheme().skeletonbaseColorTheme,
-                          highlightColor: AppTheme().skeletonhighlightColorTheme,
-                          enabled: true,
-                          child: Container(
-                            width: isTablet ? 180 : 140,
-                            height: isTablet ? 18 : 14,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: AppTheme().disableTheme,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 4),
-                        Shimmer.fromColors(
-                          baseColor: AppTheme().skeletonbaseColorTheme,
-                          highlightColor: AppTheme().skeletonhighlightColorTheme,
-                          enabled: true,
-                          child: Container(
-                            width: isTablet ? 200 : 170,
-                            height: isTablet ? 12 : 10,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: AppTheme().disableTheme,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 4),
-                        Shimmer.fromColors(
-                          baseColor: AppTheme().skeletonbaseColorTheme,
-                          highlightColor: AppTheme().skeletonhighlightColorTheme,
-                          enabled: true,
-                          child: Container(
-                            width: isTablet ? 140 : 80,
-                            height: isTablet ? 18 : 14,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: AppTheme().disableTheme,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 4),
-                      ],
-                    ),
-                  );
-                }),
-              ],
-            ),
+          FadeAnimatedText(
+            getSlogan(languageCode),
+            textAlign: TextAlign.center,
+            duration: const Duration(seconds: 8),
+            fadeInEnd: 0.1,
+            fadeOutBegin: 0.9,
+            textStyle: getSloganFontStyle('en', context),
           ),
-          SizedBox(height: 20),
-          Divider(color: AppTheme().borderTheme),
-          SizedBox(height: 20),
         ],
-      );
-    }),
+        totalRepeatCount: 1,
+      ),
+    ),
   );
 }
 
-/// ------------------------
+/// ---------------------
 /// BANNER SLIDER SECTION
-/// ------------------------
-Widget bannerSlider(
+/// ---------------------
+Widget _bannerSlider(
   BuildContext context,
   int currentIndex, {
   required void Function(int) setState,
@@ -547,11 +200,14 @@ Widget bannerSlider(
                     : 16 / 10.5
                 : 16 / 11,
             child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
               child: Container(
                 width: double.infinity,
+                clipBehavior: Clip.antiAlias,
                 height: isTablet ? 350 : 250,
                 decoration: BoxDecoration(
                   color: AppTheme().disableTheme.withOpacity(0.7),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -578,6 +234,7 @@ Widget bannerSlider(
                     : 16 / 10.5
                 : 16 / 11,
             child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
               child: Shimmer.fromColors(
                 baseColor: AppTheme().skeletonbaseColorTheme,
                 highlightColor: AppTheme().skeletonhighlightColorTheme,
@@ -594,41 +251,45 @@ Widget bannerSlider(
           );
   }
 
-  return AspectRatio(
-    aspectRatio: isPortrait
-        ? isTablet
-            ? 16 / 9
-            : 16 / 10.5
-        : 16 / 11,
-    child: CarouselSlider(
-      carouselController: carouselController,
-      options: CarouselOptions(
-        initialPage: currentIndex,
-        autoPlay: bannerList.length > 1 ? true : false,
-        autoPlayAnimationDuration: Duration(milliseconds: 1200),
-        enlargeFactor: 1,
-        enlargeStrategy: CenterPageEnlargeStrategy.zoom,
-        autoPlayCurve: Curves.decelerate,
-        viewportFraction: isTablet ? 1.02 : 1.04,
-        enableInfiniteScroll: bannerList.length > 1 ? true : false,
-        onPageChanged: (index, reason) {
-          setState(index);
-        },
+  return ClipRRect(
+    borderRadius: BorderRadius.circular(10),
+    child: AspectRatio(
+      aspectRatio: isPortrait
+          ? isTablet
+              ? 16 / 9
+              : 16 / 10.5
+          : 16 / 11,
+      child: CarouselSlider(
+        carouselController: carouselController,
+        options: CarouselOptions(
+          initialPage: currentIndex,
+          autoPlay: bannerList.length > 1 ? true : false,
+          autoPlayAnimationDuration: Duration(milliseconds: 2000),
+          enlargeFactor: 1,
+          enlargeStrategy: CenterPageEnlargeStrategy.zoom,
+          autoPlayCurve: Curves.decelerate,
+          autoPlayInterval: Duration(seconds: 10),
+          viewportFraction: isTablet ? 1.02 : 1.04,
+          enableInfiniteScroll: bannerList.length > 1 ? true : false,
+          onPageChanged: (index, reason) {
+            setState(index);
+          },
+        ),
+        items: bannerList.map((item) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: customImageView(imageUrl: item.banner ?? "", height: double.infinity, fit: BoxFit.fill, borderRadius: 10, radius: 10),
+          );
+        }).toList(),
       ),
-      items: bannerList.map((item) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-          child: customImageView(imageUrl: item.banner ?? "", height: double.infinity, fit: BoxFit.fill, borderRadius: 0, radius: 0),
-        );
-      }).toList(),
     ),
   );
 }
 
-/// ------------------------
+/// -------------
 /// MENUS SECTION
-/// ------------------------
-Widget menusCard(BuildContext context, List<Map<String, dynamic>> menus) {
+/// -------------
+Widget _menusCard(BuildContext context, List<Map<String, dynamic>> menus, {bool isPortrait = true}) {
   return Expanded(
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -636,18 +297,26 @@ Widget menusCard(BuildContext context, List<Map<String, dynamic>> menus) {
         final label = menu['label'] as String;
         final icon = menu['icon'] as String;
         final routeName = menu['routeName'];
+        final borderColor = context.isDarkMode ? AppColor().darkBackgroundColor : AppColor().lightBorder;
         return Expanded(
+          flex: menu['isElearning'] == true ? 2 : 1,
           child: Container(
               decoration: BoxDecoration(
-                border: Border.all(
-                  color: AppTheme().borderTheme.withOpacity(.6),
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(menu['topLeftRadius'] ?? 0),
+                  topRight: Radius.circular(menu['topRightRadius'] ?? 0),
+                  bottomLeft: Radius.circular(menu['bottomLeftRadius'] ?? 0),
+                  bottomRight: Radius.circular(menu['bottomRightRadius'] ?? 0),
                 ),
-                color: AppTheme().cardTheme,
+                border: Border.all(color: borderColor, width: 0.5),
+                color: menu['isElearning'] == true ? AppColor().secondaryColor : AppTheme().cardTheme,
               ),
-              child: iconMenusWidget(
+              child: _iconMenusWidget(
                 context: context,
                 staticIcon: icon,
                 categoryTitle: label,
+                isElearning: menu['isElearning'],
+                isPortrait: isPortrait,
                 onPressed: () {
                   if (routeName is String) {
                     launchUrl(Uri.parse(routeName), mode: LaunchMode.inAppWebView);
@@ -662,115 +331,187 @@ Widget menusCard(BuildContext context, List<Map<String, dynamic>> menus) {
   );
 }
 
-/// ------------------------
-/// MENUS SECTION LOADING
-/// ------------------------
-Widget menusLoadingWidget(BuildContext context) {
-  return Expanded(
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: List.generate(
-        4,
-        (index) => Expanded(
-          child: Container(
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: Get.isDarkMode ? AppColor().darkDisableColor.withOpacity(0.2) : AppColor().secondaryText.withOpacity(0.1),
-              ),
-              color: AppTheme().cardTheme,
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                shimmerLoadingWidget(
-                  height: context.isPhone ? 48 : 60,
-                  width: context.isPhone ? 48 : 60,
-                  borderRadius: 100,
-                ),
-                SizedBox(height: 15),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: shimmerLoadingWidget(
-                    height: context.isPhone ? 12 : 16,
-                    width: double.infinity,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
-/// ------------------------
+/// -----------------
 /// ICON MENUS WIDGET
-/// ------------------------
-Widget iconMenusWidget({
+/// -----------------
+Widget _iconMenusWidget({
   required BuildContext context,
-  String? categoryIcon,
   String? staticIcon,
   String? categoryTitle,
-  int? categoryId,
+  bool? isElearning,
+  bool? isPortrait,
   Function()? onPressed,
 }) {
+  double screenWidth = MediaQuery.of(context).size.width;
+  double iconSize = context.isPhone ? screenWidth * 0.12 : (isPortrait == true ? screenWidth * 0.08 : screenWidth * 0.06); // កំណត់ទំហំ Icon ឱ្យស្មើនឹង 15% នៃទទឹងអេក្រង់ (ឧទាហរណ៍)
+  double iconELearningSize = context.isPhone ? screenWidth * 0.18 : screenWidth * 0.12; // កំណត់ទំហំ Icon ឱ្យស្មើនឹង 15% នៃទទឹងអេក្រង់ (ឧទាហរណ៍)
+
   return CupertinoButton(
     padding: EdgeInsets.zero,
     onPressed: onPressed,
     child: Container(
-      alignment: Alignment.center,
-      padding: const EdgeInsets.only(top: 8),
-      // color: AppTheme().cardTheme,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Flexible(
-              flex: 2,
-              fit: FlexFit.tight,
-              child: staticIcon != null
-                  ? Image.asset(
-                      staticIcon,
-                      width: context.isPhone ? 48 : 60,
-                      height: context.isPhone ? 48 : 60,
+        alignment: Alignment.center,
+        padding: const EdgeInsets.only(top: 8),
+        child: isElearning != true || !context.isTablet || isPortrait == false
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Flexible(
+                    flex: 2,
+                    fit: FlexFit.tight,
+                    child: Image.asset(
+                      staticIcon ?? 'assets/images/menus/unknown.png',
+                      width: isElearning == true ? iconELearningSize : iconSize,
+                      height: isElearning == true ? iconELearningSize : iconSize,
                       fit: BoxFit.contain,
-                    )
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        customImageView(
-                          imageUrl: categoryIcon ?? 'assets/images/menus/unknown.png',
-                          width: context.isPhone ? 48 : 60,
-                          height: context.isPhone ? 48 : 60,
-                          fit: BoxFit.contain,
-                          errorHeight: context.isPhone ? 48 : 60,
-                          borderRadius: 100,
-                        ),
-                      ],
-                    )),
-          // Spacer(),
-          SizedBox(height: context.isTablet ? 12 : 8),
-          Expanded(
-            flex: 1,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 1.0),
-              child: Text(
-                categoryTitle!.tr,
-                style: TextStyle(
-                  fontFamily: AppFontStyle().fontRegular,
-                  fontSize: AppFontSize(context).subNormalSize,
-                  color: AppTheme().textTheme.withOpacity(.9),
-                  height: 1.2,
-                ),
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ),
-        ],
+                    ),
+                  ),
+                  // Spacer(),
+                  SizedBox(
+                      height: context.isTablet
+                          ? 12
+                          : isElearning == true
+                              ? 0
+                              : 8),
+                  Expanded(
+                    flex: 1,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 1.0),
+                      child: isElearning == true
+                          ? _buildRichText(context)
+                          : Text(
+                              categoryTitle!.tr,
+                              style: TextStyle(
+                                fontFamily: Get.locale!.languageCode == 'km' ? AppFontStyle().fontRegular : AppFontStyle().fontMedium,
+                                fontSize: AppFontSize(context).subNormalSize - (Get.locale!.languageCode == 'km' ? 0 : 1),
+                                color: isElearning == true ? AppColor().lightCard : AppTheme().textTheme.withOpacity(.9),
+                                height: 1.2,
+                              ),
+                              maxLines: 2,
+                              textAlign: TextAlign.center,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                    ),
+                  ),
+
+                  SizedBox(height: isElearning == true ? 5 : 0),
+                ],
+              )
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(width: 20),
+                  Flexible(
+                    flex: 1,
+                    fit: FlexFit.tight,
+                    child: Image.asset(
+                      staticIcon ?? 'assets/images/menus/unknown.png',
+                      width: isElearning == true ? iconELearningSize : iconSize,
+                      height: isElearning == true ? iconELearningSize : iconSize,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 1.0),
+                    child: isElearning == true
+                        ? _buildRichText(context)
+                        : Text(
+                            categoryTitle!.tr,
+                            style: TextStyle(
+                              fontFamily: Get.locale!.languageCode == 'km' ? AppFontStyle().fontRegular : AppFontStyle().fontMedium,
+                              fontSize: AppFontSize(context).subNormalSize,
+                              color: isElearning == true ? AppColor().lightCard : AppTheme().textTheme.withOpacity(.9),
+                              height: 1.2,
+                            ),
+                            maxLines: 2,
+                            textAlign: TextAlign.center,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                  ),
+                  SizedBox(width: 20),
+                ],
+              )),
+  );
+}
+
+/// -----------------
+/// RICH TEXT SECTION
+/// -----------------
+Column _buildRichText(BuildContext context) {
+  return Column(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      Text(
+        'សិក្សាតាមប្រព័ន្ធអេឡិចត្រូនិក',
+        style: TextStyle(
+          fontSize: context.isTablet ? AppFontSize(context).normalTextSize + 1 : AppFontSize(context).subNormalSize - 1,
+          fontFamily: AppFonts().fontKhMedium,
+          color: AppColor().lightCard,
+          height: 1.2,
+        ),
       ),
+      SizedBox(height: context.isTablet ? 5 : 0),
+      Text(
+        'E-LEARNING  在线学习',
+        style: TextStyle(
+          fontSize: context.isTablet ? AppFontSize(context).subNormalSize + 1 : AppFontSize(context).smallSize - 1,
+          fontFamily: AppFonts().fontChiBold,
+          color: AppColor().lightCard,
+          height: 1.1,
+        ),
+      ),
+    ],
+  );
+}
+
+/// -----------------------
+/// Change Language Section
+/// -----------------------
+Widget _buildChangeLanguage(BuildContext context) {
+  final controller = Get.put(ChangeLanguageController());
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10.0),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        ...controller.languageList.asMap().entries.map((entry) {
+          int index = entry.key;
+          final item = entry.value;
+
+          return CupertinoButton(
+            padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: Image.asset(
+                      item['image'],
+                      width: context.isPhone ? 35 : 50,
+                      height: context.isPhone ? 22 : 30,
+                      fit: BoxFit.fill,
+                    )),
+                SizedBox(height: 3),
+                Text(item['name'],
+                    style: TextStyle(
+                      fontFamily: item['name'] == 'English' ? 'Poppins-Regular' : 'Battambang-Regular',
+                      fontSize:AppFontSize(context).smallSize,
+                      color: AppTheme().textTheme,
+                      height: item['name'] == 'ភាសាខ្មែរ' ? 1.3 : 1.1,
+                      fontFamilyFallback: [item['key'] == 'en' ? 'Poppins-Regular' : 'Battambang-Regular'],
+                    )),
+              ],
+            ),
+            onPressed: () async {
+              controller.updateLanguage(controller.langs[index]);
+            },
+          );
+        }),
+      ],
     ),
   );
 }

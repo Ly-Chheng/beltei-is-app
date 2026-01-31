@@ -1,5 +1,4 @@
 import 'package:beltei_is_app/configs/globle_config.dart';
-import 'package:beltei_is_app/screens/auth/sign_in_screen.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
 import 'package:flutter/material.dart';
@@ -116,6 +115,6 @@ class TokenWatcher {
     // Close loading and navigate
     await Future.delayed(const Duration(seconds: 2));
     Get.back(); // Closes the dialog
-    Get.offAll(() => SignInScreen(fromMyLearning: false));
+    // Get.offAll(() => SignInScreen(fromMyLearning: false));
   }
 }

@@ -31,6 +31,9 @@ class AppTranslations extends Translations {
           'video_youtube': 'Video',
           'job_opportunity': 'Job Opportunity',
           'contact': 'Contact',
+          'admission': 'Admission',
+          'tuitionfees': 'Tuition Fees',
+          'e_learning': 'E-LEARNING  在线学习',
 
           // news
           'booklet': 'Booklet',
@@ -66,7 +69,14 @@ class AppTranslations extends Translations {
           'on_bording_page_3_des': 'Build confidence for final exams and certification tests through past exercises and summarized lessons.',
 
           // Sign In && Sign Up
+          'select_account': 'Please select an account',
+          'student': 'Student',
+          'parent': 'Parent',
+          'teacher': 'Teacher',
           'signin': 'Sign In',
+          'login_label': 'Please login to your account',
+          'student_id': 'Student ID',
+
           'signup': 'Sign Up',
           'first_name': 'Firstname',
           'last_name': 'Lastname',
@@ -188,6 +198,7 @@ class AppTranslations extends Translations {
           'qr_code': 'QR Code',
           'our_app': 'Our App',
           'scan_to_download': 'Scan to download',
+          'social_media': 'Social Media',
 
           // Change Password screen
           "update_your_password": "Update Your Password",
@@ -389,6 +400,9 @@ class AppTranslations extends Translations {
           'video_youtube': 'វីដេអូ',
           'job_opportunity': 'ឱកាសការងារ',
           'contact': 'ទំនាក់ទំនង',
+          'admission': 'ការចុះឈ្មោះ',
+          'tuitionfees': 'តម្លៃសិក្សា',
+          'e_learning': 'សិក្សាតាមប្រព័ន្ធអេឡិចត្រូនិក',
 
           // news
           'booklet': 'សៀវភៅព័ត៌មាន',
@@ -424,7 +438,14 @@ class AppTranslations extends Translations {
           'on_bording_page_3_des': 'ពង្រឹងទំនុកចិត្តក្នុងការប្រឡងបញ្ចប់កម្រិត និងប្រឡងសញ្ញាបត្រនានា តាមរយៈការអនុវត្តវិញ្ញាសាចាស់ៗ និងមេរៀនសង្ខេបៗ',
 
           // Sign In && Sign Up
+          'select_account': 'សូមជ្រើសរើសគណនី',
+          'student': 'សិស្ស',
+          'parent': 'អ្នកអាណាព្យាបាល',
+          'teacher': 'គ្រូបង្រៀន',
           'signin': 'ចូលគណនី',
+          'login_label': 'សូមចូលទៅកាន់គណនីរបស់អ្នក',
+          'student_id': 'លេខសំគាល់​សិស្ស',
+
           'signup': 'ចុះឈ្មោះ',
           'first_name': 'នាមខ្លួន',
           'last_name': 'នាមត្រកូល',
@@ -546,6 +567,7 @@ class AppTranslations extends Translations {
           'qr_code': 'QR Code',
           'our_app': 'កម្មវិធីរបស់ពួកយើង',
           'scan_to_download': 'ស្កេនដើម្បីទាញយក',
+          'social_media': 'បណ្ដាញសង្គម',
 
           // Change Password screen
           "update_your_password": "ធ្វើបច្ចុប្បន្នភាពពាក្យសម្ងាត់របស់អ្នក",
@@ -658,8 +680,8 @@ class AppTranslations extends Translations {
           'viewers': 'អ្នកមើល',
 
           // appversion
-          'version': 'ជំនាន់កម្មវិធី ១.០.៤',
-          'copyright': 'រក្សាសិទ្ធិគ្រប់យ៉ាង © ២០២៥ BELTEI E-Learning Cambodia',
+          'version': 'ជំនាន់កម្មវិធី ៤.០.៦',
+          'copyright': 'រក្សាសិទ្ធិគ្រប់យ៉ាង © ២០១៩ សាលា ប៊ែលធី អន្តរជាតិ',
 
           // Quiz
           'welldone': 'ធ្វើបានល្អណាស់',
@@ -747,6 +769,9 @@ class AppTranslations extends Translations {
           'video_youtube': '视频',
           'job_opportunity': '工作机会',
           'contact': '联系方式',
+          'admission': '报名',
+          'tuitionfees': '学费',
+          'e_learning': 'E-LEARNING  在线学习',
 
           // news
           'booklet': '宣传手册',
@@ -773,7 +798,7 @@ class AppTranslations extends Translations {
           'mobile_tel': '手机号码 : ',
           'email_contact': '电子邮件 : ',
 
-          // On-Boarding Screen 
+          // On-Boarding Screen
           'on_bording_page_1': '综合学习',
           'on_bording_page_1_des': '提供完整的学习课程，包括普通教育、英问和中文课程，从初级到高级',
           'on_bording_page_2': '灵活学习',
@@ -782,7 +807,14 @@ class AppTranslations extends Translations {
           'on_bording_page_3_des': '通过历年练习题和课程总结，帮助学生为期末考试和认证测试建立信心。',
 
           // Sign In && Sign Up
+          'select_account': '请选择账户',
+          'student': '学生',
+          'parent': '家长',
+          'teacher': '老师',
           'signin': '登录',
+          'login_label': '请登录您的账户t',
+          'student_id': '学号',
+
           'signup': '注册',
           'first_name': '名字',
           'last_name': '姓氏',
@@ -904,6 +936,7 @@ class AppTranslations extends Translations {
           'qr_code': '二维码',
           'our_app': '我们的应用程序 ',
           'scan_to_download': '扫描下载',
+          'social_media': '社群媒體',
 
           // Change Password screen
           "update_your_password": "更新您的密码",

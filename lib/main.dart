@@ -8,7 +8,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:beltei_is_app/services/themes_services.dart';
@@ -23,8 +22,6 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterL
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
-  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   await dotenv.load(fileName: ".env");
   await Firebase.initializeApp();
   // firebase initailize
@@ -90,23 +87,5 @@ class MyApp extends StatelessWidget {
             child: child!,
           );
         });
-  }
-}
-
-void _handleNotification(Map<String, dynamic>? data) {
-  if (data == null) return;
-
-  final screen = data["screen"];
-
-  if (screen == "news_detail") {
-    Future.delayed(const Duration(milliseconds: 300), () {
-      Get.toNamed(
-        "/news_detail",
-        arguments: {
-          "newsId": int.parse(data["id"].toString()),
-          "language": "km",
-        },
-      );
-    });
   }
 }

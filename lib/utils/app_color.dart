@@ -4,11 +4,10 @@ import 'package:get/get.dart';
 class AppColor {
   // main color
   // Color primaryColor = const Color(0xFF025599);
-  Color primaryColor = const Color(0xFF3465F4);
-  Color secondaryColor = const Color(0xFFF9BF05);
+  Color primaryColor = const Color(0xFF1E6090);
+  Color secondaryColor = const Color(0xFF0180ca);
   // light colors
   Color lightBackgroundColor = const Color(0xFFF9F9F9);
-  // Color lightBackgroundColor = const Color(0xFFF8FCFF);
   Color lightCard = const Color(0xFFFFFFFF);
   Color lightText = const Color(0xFF212121);
   Color lightBorder = const Color(0xFFF0F2F6);
@@ -43,7 +42,7 @@ class AppColor {
   Color dangerColor10 = const Color(0xFFF44336).withOpacity(0.1);
 
   // Press or hover
-  Color hoverPrimaryColor = const Color.fromARGB(255, 33, 73, 185);
+  Color hoverPrimaryColor = const Color(0xff44A1D5);
   Color hoverSecondaryColor = const Color(0xFFFB9811);
 }
 
