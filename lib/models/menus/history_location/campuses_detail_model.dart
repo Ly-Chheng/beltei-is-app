@@ -1,14 +1,19 @@
 class CampusesDetailModel {
   int? code;
   String? message;
-  Data? data;
+  List<Data>? data; // Changed from Data? to List<Data>?
 
   CampusesDetailModel({this.code, this.message, this.data});
 
   CampusesDetailModel.fromJson(Map<String, dynamic> json) {
     code = json['code'];
     message = json['message'];
-    data = json['data'] != null ? Data.fromJson(json['data']) : null;
+    if (json['data'] != null) {
+      data = <Data>[];
+      json['data'].forEach((v) {
+        data!.add(Data.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -16,7 +21,7 @@ class CampusesDetailModel {
     data['code'] = code;
     data['message'] = message;
     if (this.data != null) {
-      data['data'] = this.data!.toJson();
+      data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -26,28 +31,28 @@ class Data {
   int? id;
   String? title;
   String? description;
-  String? direction;
+  String? directions; // Updated to match JSON "directions"
   double? latitude;
   double? longitude;
   String? primaryVideo;
   String? subVideo;
-  String? image;
+  String? images; // Updated to match JSON "images"
   String? cover;
   int? orderby;
   int? status;
 
-  Data({this.id, this.title, this.description, this.direction, this.latitude, this.longitude, this.primaryVideo, this.subVideo, this.image, this.cover, this.orderby, this.status});
+  Data({this.id, this.title, this.description, this.directions, this.latitude, this.longitude, this.primaryVideo, this.subVideo, this.images, this.cover, this.orderby, this.status});
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
     description = json['description'];
-    direction = json['direction'];
-    latitude = json['latitude'];
-    longitude = json['longitude'];
+    directions = json['directions']; // Fixed name
+    latitude = (json['latitude'] as num?)?.toDouble();
+    longitude = (json['longitude'] as num?)?.toDouble();
     primaryVideo = json['primary_video'];
     subVideo = json['sub_video'];
-    image = json['image'];
+    images = json['images']; // Fixed name
     cover = json['cover'];
     orderby = json['orderby'];
     status = json['status'];
@@ -58,12 +63,12 @@ class Data {
     data['id'] = id;
     data['title'] = title;
     data['description'] = description;
-    data['direction'] = direction;
+    data['directions'] = directions;
     data['latitude'] = latitude;
     data['longitude'] = longitude;
     data['primary_video'] = primaryVideo;
     data['sub_video'] = subVideo;
-    data['image'] = image;
+    data['images'] = images;
     data['cover'] = cover;
     data['orderby'] = orderby;
     data['status'] = status;

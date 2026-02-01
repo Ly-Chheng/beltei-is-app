@@ -44,7 +44,7 @@ class Data {
     title = json['title'];
     description = json['description'];
     link = json['link'];
-    images = json['image'];
+    images = json['images'];
     booklet = json['booklet'];
   }
 
@@ -54,7 +54,7 @@ class Data {
     data['title'] = title;
     data['description'] = description;
     data['link'] = link;
-    data['image'] = images;
+    data['images'] = images;
     data['booklet'] = booklet;
     return data;
   }

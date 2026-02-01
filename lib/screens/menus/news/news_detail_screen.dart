@@ -37,7 +37,7 @@ class _NewDetailScreenState extends State<NewDetailScreen> {
   @override
   void initState() {
     super.initState();
-    final newsLang = widget.language.isNotEmpty ? widget.language : Get.locale?.languageCode ?? 'km';
+    final newsLang = widget.language.isNotEmpty ? widget.language : Get.locale?.languageCode ?? 'kh';
     Get.find<NewsController>().fetchNewsDetail(widget.newsId, newsLang);
   }
 
@@ -84,7 +84,7 @@ class _NewDetailScreenState extends State<NewDetailScreen> {
                             data.first.title ?? '',
                             style: TextStyle(
                               fontSize: AppFontSize(context).descriptionLargeSize,
-                              fontFamily: language == 'km' ? AppFonts().fontKhMedium : AppFonts().fontEngMedium,
+                              fontFamily: language == 'kh' ? AppFonts().fontKhMedium : AppFonts().fontEngMedium,
                               color: AppTheme().textTheme,
                             ),
                           ),
@@ -97,7 +97,7 @@ class _NewDetailScreenState extends State<NewDetailScreen> {
                                 data.first.createdAt ?? '',
                                 style: TextStyle(
                                   fontSize: AppFontSize(context).normalTextSize,
-                                  fontFamily: language == 'km' ? AppFonts().fontKhRegular : AppFonts().fontEngRegular,
+                                  fontFamily: language == 'kh' ? AppFonts().fontKhRegular : AppFonts().fontEngRegular,
                                   color: AppColor().secondaryText,
                                 ),
                               ),
@@ -175,7 +175,7 @@ class _NewDetailScreenState extends State<NewDetailScreen> {
                               data.first.description ?? '',
                               style: TextStyle(
                                 fontSize: AppFontSize(context).normalTextSize,
-                                fontFamily: language == 'km' ? AppFonts().fontKhRegular : AppFonts().fontEngRegular,
+                                fontFamily: language == 'kh' ? AppFonts().fontKhRegular : AppFonts().fontEngRegular,
                                 color: AppTheme().textTheme,
                                 height: 1.7,
                               ),

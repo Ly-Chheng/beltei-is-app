@@ -93,7 +93,7 @@ class NewsItemWidget extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: read
                               ? checkLanguage(language)
-                              : language == 'km'
+                              : language == 'kh'
                                   ? AppFonts().fontKhBold
                                   : AppFonts().fontEngMedium,
                           fontFamilyFallback: [AppFontStyle().fontRegular],
@@ -148,7 +148,7 @@ String checkLanguage(String language) {
   switch (language) {
     case 'en':
       return AppFonts().fontEngRegular;
-    case 'km':
+    case 'kh':
       return AppFonts().fontKhRegular;
     case 'cn':
       return AppFonts().fontChiRegular;

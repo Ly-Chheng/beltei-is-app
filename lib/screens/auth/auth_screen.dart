@@ -1,4 +1,4 @@
-import 'package:beltei_is_app/controllers/bottomNavigationBar/navigationbar.dart';
+import 'package:beltei_is_app/controllers/bottomTap/navigationbar.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
 import 'package:flutter/cupertino.dart';

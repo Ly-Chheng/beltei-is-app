@@ -132,6 +132,7 @@ class _CampusDetailScreenState extends State<CampusDetailScreen> {
                     }),
                     // loading more]
                     // if (isLoadingMore) campusesLoadingWidget(context, 2),
+                    SizedBox(height: 100),
                   ],
                 ),
               );
@@ -152,7 +153,7 @@ class _CampusDetailScreenState extends State<CampusDetailScreen> {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: customImageView(
-                      imageUrl: data.cover ?? '',
+                      imageUrl: data.first.cover ?? '',
                       width: double.infinity,
                       // height: 240,
                       fit: BoxFit.fill,
@@ -162,7 +163,7 @@ class _CampusDetailScreenState extends State<CampusDetailScreen> {
 
                   // Description
                   Text(
-                    data.description ?? '',
+                    data.first.description ?? '',
                     style: TextStyle(
                       fontSize: AppFontSize(context).normalTextSize,
                       fontFamily: AppFontStyle().fontRegular,
@@ -180,8 +181,8 @@ class _CampusDetailScreenState extends State<CampusDetailScreen> {
                         mapType: MapType.normal, // 👈 default street map
                         initialCameraPosition: CameraPosition(
                           target: LatLng(
-                            data.latitude ?? 11.5449,
-                            data.longitude ?? 104.8922,
+                            data.first.latitude ?? 11.5449,
+                            data.first.longitude ?? 104.8922,
                           ),
                           zoom: 16,
                         ),
@@ -189,11 +190,11 @@ class _CampusDetailScreenState extends State<CampusDetailScreen> {
                           Marker(
                             markerId: MarkerId('campus'),
                             position: LatLng(
-                              data.latitude ?? 11.5449,
-                              data.longitude ?? 104.8922,
+                              data.first.latitude ?? 11.5449,
+                              data.first.longitude ?? 104.8922,
                             ),
                             infoWindow: InfoWindow(
-                              title: data.title ?? 'Campus',
+                              title: data.first.title ?? 'Campus',
                             ),
                           ),
                         },
@@ -207,7 +208,7 @@ class _CampusDetailScreenState extends State<CampusDetailScreen> {
                   ),
                   SizedBox(height: 10),
                   GestureDetector(
-                    onTap: () => launchUrl(Uri.parse(data.direction ?? '')),
+                    onTap: () => launchUrl(Uri.parse(data.first.directions ?? '')),
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                       decoration: BoxDecoration(

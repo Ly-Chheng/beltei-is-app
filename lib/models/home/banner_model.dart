@@ -29,19 +29,22 @@ class BannerModel {
 
 class Data {
   int? id;
-  String? banner;
+  int? orderby;
+  String? images;
 
-  Data({this.id, this.banner});
+  Data({this.id, this.orderby, this.images});
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    banner = json['banner'];
+    orderby = json['orderby'];
+    images = json['images'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
-    data['banner'] = banner;
+    data['orderby'] = orderby;
+    data['images'] = images;
     return data;
   }
 }

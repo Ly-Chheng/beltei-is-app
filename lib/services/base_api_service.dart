@@ -7,8 +7,7 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
 class BaseApiService extends GetConnect {
-  final String baseurl = Env.baseUrl;
-  final String baseurlBIS = Env.apiBELTEIISBaseUrl;
+  final String baseurl = Env.apiBELTEIISBaseUrl;
   final accessToken = GlobalConfig.accessToken;
   final refreshToken = GlobalConfig.refreshToken;
 
@@ -23,7 +22,6 @@ class BaseApiService extends GetConnect {
     final request = http.MultipartRequest('POST', url);
 
     request.headers.addAll({
-      // 'Content-Type': 'application/json',
       'Accept': 'application/json',
       'User-Agent': accessToken != null ? 'Bearer $accessToken' : '',
       'Accept-Language': Get.locale?.languageCode ?? 'km',
@@ -55,9 +53,10 @@ class BaseApiService extends GetConnect {
     Map<String, String>? headers,
     String? language,
     bool isRefreshToken = false,
-    bool isSchoolUrl = false,
   }) async {
-    final fullUrl = Uri.parse(testUrl ?? '${isSchoolUrl ? baseurlBIS : baseurl}$endpoint');
+    final fullUrl = Uri.parse(testUrl ?? '$baseurl$endpoint');
+    var localLang = Get.locale?.languageCode;
+    if (localLang == 'km') localLang = 'kh';
     final defaultHeaders = {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
@@ -66,7 +65,7 @@ class BaseApiService extends GetConnect {
           : accessToken != null
               ? 'Bearer $accessToken'
               : '',
-      'Accept-Language': (language != null && language.isNotEmpty) ? language : Get.locale?.languageCode ?? 'km',
+      'Accept-Language': (language != null && language.isNotEmpty) ? language : localLang ?? 'kh',
     };
 
     // Merge default headers with provided headers

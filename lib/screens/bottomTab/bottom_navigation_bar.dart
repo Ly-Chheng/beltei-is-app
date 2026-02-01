@@ -8,7 +8,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:beltei_is_app/widgets/custom_navigationbar_widget.dart';
-import 'package:beltei_is_app/controllers/bottomNavigationBar/navigationbar.dart';
+import 'package:beltei_is_app/controllers/bottomTap/navigationbar.dart';
 
 class BottomNavigationBarScreen extends StatefulWidget {
   final String screen;

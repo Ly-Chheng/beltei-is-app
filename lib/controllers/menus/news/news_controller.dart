@@ -37,8 +37,8 @@ class NewsController extends GetxController {
   RxInt searchPage = 10.obs;
   // Variables with GetX
   RxInt selectedCategoryId = 0.obs;
-  RxString selectCateLanguage = 'km'.obs;
-  RxString selectCateSearchLanguage = 'km'.obs;
+  RxString selectCateLanguage = 'kh'.obs;
+  RxString selectCateSearchLanguage = 'kh'.obs;
   RxBool isLoadingMore = false.obs;
   RxBool isRefresh = false.obs;
 
@@ -53,7 +53,7 @@ class NewsController extends GetxController {
     if (_newCategoriesCache.containsKey(lang)) {
       newCategoriesList.value = _newCategoriesCache[lang]!;
       final cateId = _newCategoriesCache[lang]!.data?.first.id ?? 0;
-      final cateLang = _newCategoriesCache[lang]!.data?.first.acceptLanguage ?? 'km';
+      final cateLang = _newCategoriesCache[lang]!.data?.first.acceptLanguage ?? 'kh';
       // call fetch news
       await fetchNews(cateId, page.value, cateLang);
       return;
@@ -62,7 +62,7 @@ class NewsController extends GetxController {
     newsCateIsLoading(true);
     try {
       final response = await BaseApiService().requests(
-        endpoint: 'news/categories',
+        endpoint: 'info/category',
         method: Method.get,
       );
       final model = NewsCategoryModel.fromJson(response);
@@ -71,7 +71,7 @@ class NewsController extends GetxController {
 
       // call fetch news
       final cateId = model.data?.first.id ?? 0;
-      final cateLang = model.data?.first.acceptLanguage ?? 'km';
+      final cateLang = model.data?.first.acceptLanguage ?? 'kh';
       await fetchNews(cateId, page.value, cateLang);
     } catch (e) {
       newsCateErrorMessage('something_went_wrong'.tr);
@@ -95,7 +95,7 @@ class NewsController extends GetxController {
     newsIsLoading(true);
     try {
       final response = await BaseApiService().requests(
-        endpoint: 'news?news_categories_id=$categoriesId&pagination=$page',
+        endpoint: 'info/news?categories_id=$categoriesId&pagination=$page',
         method: Method.get,
         language: language,
       );
@@ -124,7 +124,7 @@ class NewsController extends GetxController {
     newsDetailIsLoading(true);
     try {
       final response = await BaseApiService().requests(
-        endpoint: 'news/detail?news_id=$newsId',
+        endpoint: 'info/single-news?news_id=$newsId',
         method: Method.get,
         language: language,
       );
@@ -147,7 +147,7 @@ class NewsController extends GetxController {
     countViewNewsIsLoading(true);
     try {
       final response = await BaseApiService().requests(
-        endpoint: 'news/count-view?id=$newsId',
+        endpoint: 'info/view?id=$newsId',
         method: Method.get,
       );
       countViewNews.value = CountViewNewsModel.fromJson(response);
@@ -171,7 +171,7 @@ class NewsController extends GetxController {
     searchNewsIsLoading(true);
     final Map<String, dynamic> queryParameters = {
       if (txtSearch.isNotEmpty) 'title': txtSearch,
-      if (categoriesId != 0) 'news_categories_id': categoriesId.toString(),
+      if (categoriesId != 0) 'categories_id': categoriesId.toString(),
       if (startDate != null) 'start_date': DateFormat('yyyy-MM-dd').format(startDate),
       if (endDate != null) 'end_date': DateFormat('yyyy-MM-dd').format(endDate),
       'pagination': page.toString(),
@@ -179,7 +179,7 @@ class NewsController extends GetxController {
 
     try {
       final response = await BaseApiService().requests(
-        endpoint: 'news/search',
+        endpoint: 'info/search-news',
         method: Method.get,
         query: queryParameters,
         language: language,

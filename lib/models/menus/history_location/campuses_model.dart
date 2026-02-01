@@ -44,7 +44,7 @@ class Data {
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
-    images = json['image'];
+    images = json['images'];
     orderby = json['orderby'];
     status = json['status'];
     category = json['category'];
@@ -55,7 +55,7 @@ class Data {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['title'] = title;
-    data['image'] = images;
+    data['images'] = images;
     data['orderby'] = orderby;
     data['status'] = status;
     data['category'] = category;

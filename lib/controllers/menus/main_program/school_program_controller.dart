@@ -24,7 +24,7 @@ class SchoolProgramController extends GetxController {
     mainProgramsIsLoading(true);
     try {
       final response = await BaseApiService().requests(
-        endpoint: 'info/school-program',
+        endpoint: 'info/schoolprogram',
         method: Method.get,
       );
 

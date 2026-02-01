@@ -42,7 +42,7 @@ class HistoryLocationController extends GetxController {
     campusesIsLoading(true);
     try {
       final response = await BaseApiService().requests(
-        endpoint: 'info/school-history?pagination=$pagination',
+        endpoint: 'info/school_history?pagination=$pagination',
         method: Method.get,
       );
 
@@ -78,6 +78,7 @@ class HistoryLocationController extends GetxController {
         endpoint: 'info/campus?id=$campusId',
         method: Method.get,
       );
+      print(response);
       final model = CampusesDetailModel.fromJson(response);
       _campusDetailCache[cacheKey]![lang] = model;
       campusesDetail.value = model;

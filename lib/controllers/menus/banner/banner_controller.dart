@@ -4,18 +4,24 @@ import 'package:get/get.dart';
 
 class BannerController extends GetxController {
   Rx<BannerModel> banners = BannerModel().obs;
+  BannerModel? cacheBanners;
   var isLoading = false.obs;
   var errorMessage = ''.obs;
 
   Future<void> fetchBanners() async {
+    if (cacheBanners != null) {
+      banners.value = cacheBanners!;
+      return;
+    }
     isLoading(true);
     try {
       final response = await BaseApiService().requests(
-        endpoint: 'banner-ads',
+        endpoint: 'info/banner',
         method: Method.get,
       );
-      // print(response);
-      banners.value = BannerModel.fromJson(response);
+      final bannerList = BannerModel.fromJson(response);
+      cacheBanners = bannerList;
+      banners.value = bannerList;
       isLoading(false);
     } catch (e) {
       isLoading(true);

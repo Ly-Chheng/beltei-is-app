@@ -1,5 +1,5 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
-import 'package:beltei_is_app/controllers/home/banner_controller.dart';
+import 'package:beltei_is_app/controllers/menus/banner/banner_controller.dart';
 import 'package:beltei_is_app/models/more/change_language_view_model.dart';
 import 'package:beltei_is_app/screens/home/menus_data.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
@@ -278,7 +278,7 @@ Widget _bannerSlider(
         items: bannerList.map((item) {
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: customImageView(imageUrl: item.banner ?? "", height: double.infinity, fit: BoxFit.fill, borderRadius: 10, radius: 10),
+            child: customImageView(imageUrl: item.images ?? "", height: double.infinity, fit: BoxFit.fill, borderRadius: 10, radius: 10),
           );
         }).toList(),
       ),

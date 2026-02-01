@@ -3,7 +3,7 @@ import 'package:beltei_is_app/screens/menus/contacts/contact_screen.dart';
 import 'package:beltei_is_app/screens/menus/facebook_pages/facebooks_pages_screen.dart';
 import 'package:beltei_is_app/screens/menus/history_location/campuses_screen.dart';
 import 'package:beltei_is_app/screens/menus/job_opportunity/job_opportunity_screen.dart';
-import 'package:beltei_is_app/screens/menus/main_program/main_program_screen.dart';
+import 'package:beltei_is_app/screens/menus/school_program/school_program_screen.dart';
 import 'package:beltei_is_app/screens/menus/news/news_screen.dart';
 import 'package:beltei_is_app/screens/menus/tuition_fee/tuition_fee_screen.dart';
 
