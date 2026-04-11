@@ -30,62 +30,30 @@ class HowToUseModel {
 class Data {
   int? id;
   String? title;
-  String? desc;
   String? thumbnail;
-  String? video;
+  dynamic remark;
   int? orderby;
-  int? status;
-  List<Albums>? albums;
+  String? videos;
 
-  Data({this.id, this.title, this.desc, this.thumbnail, this.video, this.orderby, this.status, this.albums});
+  Data({this.id, this.title, this.thumbnail, this.remark, this.orderby, this.videos});
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
-    desc = json['desc'];
     thumbnail = json['thumbnail'];
-    video = json['video'];
+    remark = json['remark'];
     orderby = json['orderby'];
-    status = json['status'];
-    if (json['albums'] != null) {
-      albums = <Albums>[];
-      json['albums'].forEach((v) {
-        albums!.add(Albums.fromJson(v));
-      });
-    }
+    videos = json['videos'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['title'] = title;
-    data['desc'] = desc;
     data['thumbnail'] = thumbnail;
-    data['video'] = video;
+    data['remark'] = remark;
     data['orderby'] = orderby;
-    data['status'] = status;
-    if (albums != null) {
-      data['albums'] = albums!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
-}
-
-class Albums {
-  int? albumsId;
-  String? name;
-
-  Albums({this.albumsId, this.name});
-
-  Albums.fromJson(Map<String, dynamic> json) {
-    albumsId = json['albums_id'];
-    name = json['name'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['albums_id'] = albumsId;
-    data['name'] = name;
+    data['videos'] = videos;
     return data;
   }
 }

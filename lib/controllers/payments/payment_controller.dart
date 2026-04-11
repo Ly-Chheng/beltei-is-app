@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:app_links/app_links.dart';
-import 'package:beltei_is_app/controllers/token_remove_controller.dart';
+import 'package:beltei_is_app/controllers/global/token_remove_controller.dart';
 import 'package:beltei_is_app/models/payment/check_transaction_model.dart';
 import 'package:beltei_is_app/models/payment/checkout_model.dart';
 import 'package:beltei_is_app/models/payment/paymentMethod/aba_pay_model.dart';
 import 'package:beltei_is_app/models/payment/paymentMethod/khqr_model.dart';
-import 'package:beltei_is_app/screens/elearning/payment/khqr_screen.dart';
-import 'package:beltei_is_app/screens/elearning/payment/success_modal.dart';
+import 'package:beltei_is_app/screens/menus/elearning/payment/khqr_screen.dart';
+import 'package:beltei_is_app/screens/menus/elearning/payment/success_modal.dart';
 import 'package:beltei_is_app/services/base_api_service.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';

@@ -2,6 +2,7 @@ import Flutter
 import UIKit
 import flutter_local_notifications 
 import GoogleMaps
+import Firebase
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
@@ -10,8 +11,8 @@ import GoogleMaps
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
-        GMSServices.provideAPIKey("4408c22f-8c5d-4800-a946-b741ddf7fee0")
-        
+           GMSServices.provideAPIKey("AIzaSyDF2eJmZGwryak5Pj53sVq3L3gO_S2vy88")
+        application.registerForRemoteNotifications()
         // Register the plugin
         FlutterLocalNotificationsPlugin.setPluginRegistrantCallback { registry in
             GeneratedPluginRegistrant.register(with: registry)
@@ -24,6 +25,12 @@ import GoogleMaps
         }
         
         return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+    }
+    // This manually passes the Apple Token to Firebase
+    // This is the "Safety Net" that prevents the 'null' token error.
+    override func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        Messaging.messaging().apnsToken = deviceToken
+        super.application(application, didRegisterForRemoteNotificationsWithDeviceToken: deviceToken)
     }
 
     // Handle notifications when the app is in the foreground
@@ -41,10 +48,7 @@ import GoogleMaps
                               options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
         print("Deep link received: \(url.absoluteString)")
         
-        // Let Flutter plugins handle the URL
         if let flutterVC = window?.rootViewController as? FlutterViewController {
-            // UniLinks or AppLinks plugin will catch it automatically
-            // Nothing else needed here
         }
         
         return true

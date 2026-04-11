@@ -42,7 +42,7 @@ dependencies:
   flutter_local_notifications: ^19.2.1  #use for alarm // using
   timezone: ^0.10.0 #use for alarm //  using
   flutter_timezone: ^5.0.1 # use for alarm // using
-  webview_flutter: ^4.10.0 # Webview Flutter // using
+  webview_flutter: ^4.13.1
   url_launcher: ^6.3.1  #use for open url
   cached_network_image: ^3.4.1 # Cached Network Image // using
   device_info_plus: ^12.1.0 # Device Info Plus // using
@@ -63,6 +63,8 @@ dependencies:
   animated_text_kit: ^4.3.0
   animated_bottom_navigation_bar: ^1.4.0
   flutter_svg: ^2.2.3
+  firebase_messaging: ^16.1.1
+  fl_chart: ^1.2.0
 
 # -------------------------------------------------
 
@@ -91,6 +93,7 @@ flutter:
     - assets/images/auth/
     - assets/images/payment/
     - assets/images/quiz/
+    - assets/images/dashboard/
     - .env
 
 

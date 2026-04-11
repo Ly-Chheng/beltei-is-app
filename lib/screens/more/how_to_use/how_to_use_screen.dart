@@ -1,12 +1,12 @@
 import 'package:beltei_is_app/controllers/more/how_to_use_controller.dart';
 import 'package:beltei_is_app/screens/more/how_to_use/how_to_use_detail_screen.dart';
-import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
+import 'package:beltei_is_app/widgets/custom_appbar_widget.dart';
 import 'package:beltei_is_app/widgets/custom_view_image.dart';
+import 'package:beltei_is_app/widgets/loading_widget.dart';
 import 'package:beltei_is_app/widgets/no_data_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:shimmer/shimmer.dart';
 
 class HowToUseScreen extends StatefulWidget {
   const HowToUseScreen({super.key});
@@ -19,8 +19,8 @@ class _HowToUseScreenState extends State<HowToUseScreen> {
   final _howToUseController = Get.put(HowToUseController());
   @override
   void initState() {
+    Get.find<HowToUseController>().fetchHowToUse();
     super.initState();
-    _howToUseController.fetchHowToUse();
   }
 
   @override
@@ -29,136 +29,80 @@ class _HowToUseScreenState extends State<HowToUseScreen> {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
       //* APP BAR Section
-      appBar: AppBar(
-        //* title
-        title: Text(
-          'how_to_use'.tr,
-          style: TextStyle(
-            fontSize: AppFontSize(context).titleSize,
-            fontFamily: AppFontStyle().fontMedium,
-            color: AppColor().lightCard,
-          ),
-        ),
-        centerTitle: false,
-        automaticallyImplyLeading: true,
-        iconTheme: IconThemeData(
-          color: Colors.white,
-        ),
-        scrolledUnderElevation: 0,
-        backgroundColor: AppColor().primaryColor,
-      ),
+      appBar: customAppBar(title: 'how_to_use'.tr, context: context),
 
       //* Body Section
       body: Obx(() {
         final data = _howToUseController.howToUse.value.data;
         final statusCode = _howToUseController.howToUse.value.code;
-        return data == null
-            ? statusCode == 404
-                ? noDataWidget(context)
-                : ListView(
-                    children: List.generate(5, (index) {
-                      return Container(
-                        margin: const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0),
-                        padding: const EdgeInsets.all(16.0),
+
+        if (_howToUseController.isLoading.value && data == null) return loadingWidget(context);
+        if (statusCode == 404 || data == null || data.isEmpty) return noDataWidget(context);
+
+        return ListView.builder(
+          itemCount: data.length,
+          padding: const EdgeInsets.all(10.0),
+          itemBuilder: (context, index) {
+            final dataItem = data[index];
+            return GestureDetector(
+              onTap: () {
+                Get.to(
+                  () => HowToUseDetailScreen(
+                    videoUrl: dataItem.videos ?? '',
+                    description: dataItem.remark ?? '',
+                    thumbnail: dataItem.thumbnail ?? '',
+                  ),
+                );
+              },
+              child: Container(
+                margin: const EdgeInsets.only(bottom: 15),
+                child: Stack(
+                  alignment: Alignment.bottomCenter,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(5.0),
+                      child: customImageView(
+                        imageUrl: dataItem.thumbnail ?? '',
+                        height: 200,
+                        width: double.infinity,
+                      ),
+                    ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: Container(
+                        height: 120,
                         decoration: BoxDecoration(
-                          color: AppTheme().cardTheme,
-                          borderRadius: BorderRadius.circular(8.0),
-                          border: Border.all(color: AppTheme().borderTheme, width: 1),
+                          borderRadius: const BorderRadius.only(
+                            bottomLeft: Radius.circular(8.0),
+                            bottomRight: Radius.circular(8.0),
+                          ),
+                          gradient: LinearGradient(
+                            colors: [
+                              Colors.transparent,
+                              Colors.black87,
+                            ],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                          ),
                         ),
-                        child: Column(
-                          children: [
-                            Shimmer.fromColors(
-                              baseColor: AppTheme().skeletonbaseColorTheme,
-                              highlightColor: AppTheme().skeletonhighlightColorTheme,
-                              enabled: true,
-                              child: Container(
-                                width: double.infinity,
-                                height: 200,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(5),
-                                  color: AppTheme().disableTheme,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 16.0),
-                            Shimmer.fromColors(
-                              baseColor: AppTheme().skeletonbaseColorTheme,
-                              highlightColor: AppTheme().skeletonhighlightColorTheme,
-                              enabled: true,
-                              child: Container(
-                                width: double.infinity,
-                                height: 30,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(5),
-                                  color: AppTheme().disableTheme,
-                                ),
-                              ),
-                            ),
-                          ],
+                        padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 20.0),
+                        alignment: Alignment.bottomLeft,
+                        child: Text(
+                          dataItem.title ?? '',
+                          style: TextStyle(color: Colors.white, fontFamily: AppFontStyle().fontMedium, fontSize: AppFontSize(context).normalTextSize, height: 1.5, letterSpacing: 0),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                      );
-                    }),
-                  )
-            : ListView.builder(
-                itemCount: data.length,
-                padding: const EdgeInsets.all(16.0),
-                itemBuilder: (context, index) {
-                  final dataItem = data[index];
-                  return GestureDetector(
-                    onTap: () {
-                      Get.to(
-                        () => HowToUseDetailScreen(
-                          videoUrl: dataItem.video ?? '',
-                          description: dataItem.desc ?? '',
-                          thumbnail: dataItem.thumbnail ?? '',
-                          imageAlbums: dataItem.albums ?? [],
-                        ),
-                      );
-                    },
-                    child: Container(
-                        padding: const EdgeInsets.all(16.0),
-                        margin: const EdgeInsets.only(bottom: 16.0),
-                        decoration: BoxDecoration(
-                          color: AppTheme().cardTheme,
-                          borderRadius: BorderRadius.circular(8.0),
-                          border: Border.all(color: AppTheme().borderTheme, width: 1),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(5.0),
-                              child: customImageView(
-                                imageUrl: dataItem.thumbnail ?? '',
-                                height: 200,
-                              ),
-                            ),
-                            const SizedBox(height: 16.0),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    dataItem.title ?? '',
-                                    style: TextStyle(
-                                      fontSize: AppFontSize(context).normalTextSize,
-                                      fontFamily: AppFontStyle().fontMedium,
-                                      color: AppTheme().textTheme,
-                                    ),
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 10.0),
-                                  child: Icon(Icons.chevron_right, color: AppTheme().textTheme),
-                                ),
-                              ],
-                            ),
-                          ],
-                        )),
-                  );
-                },
-              );
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
       }),
     );
   }

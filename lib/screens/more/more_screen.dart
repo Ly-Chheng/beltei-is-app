@@ -1,7 +1,8 @@
 import 'dart:io';
-import 'package:beltei_is_app/screens/more/about_us_screen.dart';
+import 'package:beltei_is_app/screens/more/about/about_us_screen.dart';
 import 'package:beltei_is_app/screens/more/faqs_screen.dart';
 import 'package:beltei_is_app/screens/more/how_to_use/how_to_use_screen.dart';
+import 'package:beltei_is_app/screens/more/social_media_screen.dart';
 import 'package:beltei_is_app/screens/more/terms_and_privacy_screen.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
@@ -13,9 +14,7 @@ import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
 class MoreScreen extends StatefulWidget {
-  const MoreScreen({
-    super.key,
-  });
+  const MoreScreen({super.key});
 
   @override
   State<MoreScreen> createState() => _MoreScreenState();
@@ -51,7 +50,7 @@ class _MoreScreenState extends State<MoreScreen> {
           'id': 4,
           'icon': CupertinoIcons.doc_text,
           'title': 'terms_and_conditions',
-          'route': TermsAndPrivacyScreen(type: 'terms'),
+          'route': TermsAndPrivacyScreen(),
           'color': AppColor().warningColor,
         },
       ]
@@ -88,8 +87,8 @@ class _MoreScreenState extends State<MoreScreen> {
         {
           'id': 8,
           'icon': CupertinoIcons.globe,
-          'title': 'our_app',
-          'route': HowToUseScreen(),
+          'title': 'social_media',
+          'route': SocialMediaScreen(),
           'color': AppColor().successColor,
         },
         {
@@ -153,7 +152,6 @@ class _MoreScreenState extends State<MoreScreen> {
                   ],
                 ));
           }),
-
           SizedBox(height: 20),
           Column(
             children: [
@@ -264,19 +262,19 @@ class _MoreScreenState extends State<MoreScreen> {
 
 // Share App
   Future<void> shareApp(BuildContext context) async {
-    final text = 'https://onelink.to/bu777v';
+    final text = 'http://onelink.to/e32wg8';
     final box = context.findRenderObject() as RenderBox?;
     try {
       if (Platform.isIOS) {
         await Share.share(
           text,
-          subject: "BELTEI E-Learning Cambodia",
+          subject: "BELTEI IS APP",
           sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
         );
       } else {
         await Share.share(
           text,
-          subject: "BELTEI E-Learning Cambodia",
+          subject: "BELTEI IS APP",
           sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
         );
       }
@@ -303,7 +301,6 @@ class _MoreScreenState extends State<MoreScreen> {
             clipBehavior: Clip.none,
             children: [
               Container(
-                  // width: MediaQuery.of(context).size.width / (context.isPhone ? 1 : 1),
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(context.isTablet ? 50 : 32),
@@ -312,13 +309,13 @@ class _MoreScreenState extends State<MoreScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      SizedBox(height: 65),
+                      SizedBox(height: 55),
                       Text(
-                        'BELTEI E-Learning Cambodia',
+                        'BELTEI IS APP',
                         style: TextStyle(
-                          fontSize: AppFontSize(context).normalTextSize,
+                          fontSize: AppFontSize(context).descriptionLargeSize,
                           fontFamily: 'Poppins-Bold',
-                          color: AppColor().darkCard,
+                          color: AppColor().primaryColor,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -347,14 +344,14 @@ class _MoreScreenState extends State<MoreScreen> {
               Positioned(
                 top: context.isPhone ? -35 : -48,
                 child: Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AppColor().lightCard, width: 3),
-                    borderRadius: BorderRadius.circular(100),
-                  ),
+                  // width: 90,
+                  // height: 90,
+                  padding: EdgeInsets.all(context.isPhone ? 15 : 20),
+                  decoration: BoxDecoration(border: Border.all(color: AppColor().lightCard, width: 3), borderRadius: BorderRadius.circular(100), color: Colors.white),
                   child: Image.asset(
-                    'assets/icons/logo_app.png',
+                    'assets/icons/logo.png',
                     fit: BoxFit.contain,
-                    width: context.isPhone ? 70 : 90,
+                    height: context.isPhone ? 50 : 90,
                   ),
                 ),
               )

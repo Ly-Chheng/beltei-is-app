@@ -1,21 +1,17 @@
-import 'package:beltei_is_app/controllers/bottomTap/navigationbar.dart';
+import 'package:beltei_is_app/controllers/bottomTap/bottom_navigation_controller.dart';
+import 'package:beltei_is_app/screens/auth/signin_screen.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class AuthScreen extends StatefulWidget {
+class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});
 
   @override
-  State<AuthScreen> createState() => _AuthScreenState();
-}
-
-class _AuthScreenState extends State<AuthScreen> {
-  final controller = Get.put(BottomNavigationBarController());
-  @override
   Widget build(BuildContext context) {
+    final controller = Get.put(BottomNavigationBarController());
     return PopScope(
       canPop: false, // បិទការ Back បែបធម្មតា
       onPopInvokedWithResult: (didPop, result) {
@@ -88,17 +84,9 @@ Widget _buildRolesAccountButton(BuildContext context, Map<String, dynamic> roleA
   final accountId = roleAccount['account'] as int;
   final roleIcon = roleAccount['image'] as String;
   final roleLabel = roleAccount['label'] as String;
-  final roleRouteName = roleAccount['routeName'] as String;
 
   return CupertinoButton(
-    onPressed: () => Get.toNamed(
-      '/$roleRouteName',
-      arguments: {
-        'roleLabel': roleLabel,
-        'roleIcon': roleIcon,
-        'accountId': accountId,
-      },
-    ),
+    onPressed: () => Get.to(() => SigninScreen(roleLabel: roleLabel, roleIcon: roleIcon, accountId: accountId)),
     padding: EdgeInsets.zero,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
@@ -154,7 +142,7 @@ Widget _buildHeaderIcons(BottomNavigationBarController controller, BuildContext 
         mainAxisSize: MainAxisSize.min,
         children: [
           iconButton(Icons.arrow_back, () => controller.selectedIndex.value = 0),
-          iconButton(Icons.people_rounded, () => controller.selectedIndex.value = 2),
+          iconButton(Icons.people_rounded, () => controller.selectedIndex.value = 0),
         ],
       ),
     ),

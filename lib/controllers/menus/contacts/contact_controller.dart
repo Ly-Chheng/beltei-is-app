@@ -17,6 +17,8 @@ class ContactController extends GetxController {
   Future<void> fetchContacts(final int pagination, final String title, {bool forceRefresh = false}) async {
     final lang = language.langKey();
 
+    contactList.value = ContactModel();
+
     if (!forceRefresh && cacheContactList.containsKey(lang)) {
       contactList.value = cacheContactList[lang]!;
       return;
@@ -28,7 +30,6 @@ class ContactController extends GetxController {
         endpoint: 'info/contact?pagination=$pagination&title=$title',
         method: Method.get,
       );
-
       final model = ContactModel.fromJson(response);
       title.isEmpty ? cacheContactList[lang] = model : null;
       contactList.value = model;

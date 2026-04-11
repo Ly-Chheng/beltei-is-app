@@ -1,31 +1,62 @@
-import 'package:beltei_is_app/controllers/auth/signin_controller.dart';
+import 'package:beltei_is_app/configs/globle_config.dart';
+import 'package:beltei_is_app/controllers/auth/auth_controller.dart';
 import 'package:beltei_is_app/screens/auth/auth_screen.dart';
+import 'package:beltei_is_app/services/notification_service.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
+import 'package:beltei_is_app/utils/device_info.dart';
 import 'package:beltei_is_app/widgets/custom_text_button.dart';
 import 'package:beltei_is_app/widgets/custom_text_input.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SigninScreen extends StatefulWidget {
-  const SigninScreen({super.key});
+  final String roleLabel;
+  final String roleIcon;
+  final int accountId;
+
+  const SigninScreen({
+    super.key,
+    required this.roleLabel,
+    required this.roleIcon,
+    required this.accountId,
+  });
 
   @override
   State<SigninScreen> createState() => _SigninScreenState();
 }
 
 class _SigninScreenState extends State<SigninScreen> {
-  final signinCon = Get.put(SigninController());
-
+  final auth = Get.find<AuthController>();
   final studentIdController = TextEditingController();
   final passwordController = TextEditingController();
+
+  RxString fcmToken = ''.obs;
   RxBool isSecure = true.obs;
+  RxBool isTapped = false.obs;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _initDeviceInfo();
+    _initFcmToken();
+
+    studentIdController.addListener(() => setState(() {}));
+    passwordController.addListener(() => setState(() {}));
+  }
+
+  Future<void> _initDeviceInfo() async {
+    final device = await DeviceInfo.getInfo();
+    auth.deviceId.value = device.deviceId ?? '';
+  }
+
+  Future<void> _initFcmToken() async {
+    await FirebaseNotificationService().initNotification();
+    fcmToken.value = GlobalConfig.fcmToken ?? '';
+  }
 
   @override
   Widget build(BuildContext context) {
-    final dynamic args = Get.arguments;
-    final String roleLabel = args['roleLabel'] ?? "Student";
-    final String roleIcon = args['roleIcon'] ?? "";
-    final int accountId = args['accountId'] ?? "";
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
@@ -40,10 +71,10 @@ class _SigninScreenState extends State<SigninScreen> {
                   return ListView(
                     children: [
                       SizedBox(height: MediaQuery.of(context).size.height * 0.25),
-                      Image.asset(roleIcon, width: 80, height: 80),
+                      Image.asset(widget.roleIcon, width: 80, height: 80),
                       const SizedBox(height: 20),
 
-                      buildTextLabel(context, roleLabel.tr),
+                      buildTextLabel(context, widget.roleLabel.tr),
                       const SizedBox(height: 5),
 
                       buildTextLabel(context, 'login_label'.tr, isWelcome: false),
@@ -64,7 +95,7 @@ class _SigninScreenState extends State<SigninScreen> {
                         label: 'password'.tr,
                         prefixIcon: Icons.lock_person,
                         obscureText: isSecure.value,
-                        suffixIcon: isSecure.value ? Icons.visibility : Icons.visibility_off,
+                        suffixIcon: isSecure.value ? Icons.visibility_off : Icons.visibility,
                         suffixOnPressed: () => isSecure.value = !isSecure.value,
                         prefixIconColor: AppColor().hoverPrimaryColor,
                         filled: true,
@@ -76,7 +107,24 @@ class _SigninScreenState extends State<SigninScreen> {
                         title: 'signin'.tr,
                         titleColor: Colors.white,
                         backgroundColor: AppColor().hoverPrimaryColor,
-                        onPressed: () => signinCon.handleSignin(studentIdController.text, passwordController.text, accountId),
+                        icon: Icons.arrow_forward_rounded,
+                        isIconAfterLabel: true,
+                        onPressed: (studentIdController.text.isEmpty || passwordController.text.isEmpty)
+                            ? null
+                            : () async {
+                                if (isTapped.value) return;
+                                isTapped.value = true;
+                                await auth.handleSignin(
+                                  context,
+                                  studentIdController.text,
+                                  passwordController.text,
+                                  auth.deviceId.value,
+                                  widget.accountId,
+                                  fcmToken.value,
+                                );
+
+                                isTapped.value = false;
+                              },
                       ),
                     ],
                   );

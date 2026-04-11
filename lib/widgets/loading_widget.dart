@@ -2,6 +2,7 @@ import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 
 class LoadingMessageWidget extends StatelessWidget {
   final bool isLoading;
@@ -64,14 +65,42 @@ class LoadingMessageWidget extends StatelessWidget {
 // Loading widget for general use
 Widget loadingWidget(BuildContext context) {
   return Center(
-    child: CircularProgressIndicator(
-      strokeWidth: 6,
-      backgroundColor: AppColor().secondaryText.withOpacity(0.2),
-      strokeCap: StrokeCap.round,
-      color: AppColor().primaryColor,
+    child: Stack(
+      // mainAxisSize: MainAxisSize.min,
+      alignment: AlignmentGeometry.topCenter,
+      children: [
+        Lottie.asset(
+          'assets/images/others/book_loading.json',
+          repeat: true,
+          reverse: false,
+          animate: true,
+          fit: BoxFit.fill,
+          width: 180,
+          height: 180,
+        ),
+        Positioned(
+          bottom: 20,
+          child: Text('loading'.tr,
+              style: TextStyle(
+                fontSize: AppFontSize(context).normalTextSize,
+                color: AppColor().secondaryText,
+                fontFamily: AppFontStyle().fontRegular,
+              )),
+        )
+      ],
     ),
   );
 }
+// Widget loadingWidget(BuildContext context) {
+//   return Center(
+//     child: CircularProgressIndicator(
+//       strokeWidth: 6,
+//       backgroundColor: AppColor().secondaryText.withOpacity(0.2),
+//       strokeCap: StrokeCap.round,
+//       color: AppColor().primaryColor,
+//     ),
+//   );
+// }
 
 void showLoadingDialog() {
   Get.dialog(

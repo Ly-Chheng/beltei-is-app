@@ -1,4 +1,4 @@
-import 'package:beltei_is_app/controllers/token_remove_controller.dart';
+import 'package:beltei_is_app/controllers/global/token_remove_controller.dart';
 import 'package:beltei_is_app/models/message_response_model.dart';
 import 'package:beltei_is_app/services/base_api_service.dart';
 import 'package:beltei_is_app/widgets/loading_widget.dart';

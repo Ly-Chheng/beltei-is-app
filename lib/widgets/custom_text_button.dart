@@ -7,6 +7,7 @@ ElevatedButton customTextButton({
   required BuildContext context,
   required String title,
   IconData? icon,
+  bool isIconAfterLabel = false,
   required void Function()? onPressed,
   bool? isBorder = false,
   Color? titleColor,
@@ -43,14 +44,14 @@ ElevatedButton customTextButton({
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              icon != null
-                  ? Icon(
-                      icon,
-                      size: 24,
-                      color: titleColor ?? AppColor().primaryColor,
-                    )
-                  : SizedBox.shrink(),
-              SizedBox(width: 8),
+              if (icon != null && !isIconAfterLabel) ...[
+                Icon(
+                  icon,
+                  size: 24,
+                  color: titleColor ?? AppColor().primaryColor,
+                ),
+                SizedBox(width: 8),
+              ],
               Text(
                 title.tr,
                 style: TextStyle(
@@ -60,6 +61,14 @@ ElevatedButton customTextButton({
                 ),
                 textAlign: TextAlign.center,
               ),
+              if (icon != null && isIconAfterLabel) ...[
+                SizedBox(width: 8),
+                Icon(
+                  icon,
+                  size: 24,
+                  color: titleColor ?? AppColor().primaryColor,
+                ),
+              ],
             ],
           ),
   );

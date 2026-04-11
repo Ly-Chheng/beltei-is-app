@@ -50,7 +50,7 @@ class Data {
     nickname = json['nickname'];
     faceId = json['face_id'];
     url = json['url'];
-    images = json['image'];
+    images = json['images'];
     orderby = json['orderby'];
     status = json['status'];
   }
@@ -63,7 +63,7 @@ class Data {
     data['nickname'] = nickname;
     data['face_id'] = faceId;
     data['url'] = url;
-    data['image'] = images;
+    data['images'] = images;
     data['orderby'] = orderby;
     data['status'] = status;
     return data;

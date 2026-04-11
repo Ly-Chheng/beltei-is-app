@@ -3,6 +3,7 @@ import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
 import 'package:beltei_is_app/widgets/custom_appbar_widget.dart';
 import 'package:beltei_is_app/widgets/custom_view_image.dart';
+import 'package:beltei_is_app/widgets/loading_widget.dart';
 import 'package:beltei_is_app/widgets/no_data_widget.dart';
 import 'package:beltei_is_app/widgets/shimmer_loading_widget.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +47,8 @@ class _JobOpportunityDetailScreenState extends State<JobOpportunityDetailScreen>
           final statusCode = jobOpportunityController.jobOpportunityDetail.value.code;
           if (statusCode == 404) return Expanded(child: noDataWidget(context));
           if (data == null || jobOpportunityController.jobOpportunityDetailIsLoading.value == true) {
-            return shimmerLoadingNotificationDetail(context);
+            return loadingWidget(context);
+            // return shimmerLoadingNotificationDetail(context);
           }
 
           return SingleChildScrollView(
@@ -56,7 +58,7 @@ class _JobOpportunityDetailScreenState extends State<JobOpportunityDetailScreen>
               children: [
                 SizedBox(height: 10),
                 Text(
-                  data.title ?? '',
+                  data.first.title ?? '',
                   style: TextStyle(
                     fontSize: AppFontSize(context).descriptionLargeSize,
                     fontFamily: AppFontStyle().fontMedium,
@@ -76,10 +78,10 @@ class _JobOpportunityDetailScreenState extends State<JobOpportunityDetailScreen>
                         color: AppColor().secondaryText,
                       ),
                     ),
-                    data.share == null
+                    data.first.share == null
                         ? SizedBox()
                         : GestureDetector(
-                            onTap: () => launchUrl(Uri.parse(data.share!)),
+                            onTap: () => launchUrl(Uri.parse(data.first.share!)),
                             child: Row(
                               children: [
                                 Icon(Icons.open_in_new, color: AppColor().primaryColor, size: 20),
@@ -103,7 +105,7 @@ class _JobOpportunityDetailScreenState extends State<JobOpportunityDetailScreen>
 
                 //* Notification description
                 Text(
-                  data.description ?? '',
+                  data.first.description ?? '',
                   style: TextStyle(
                     fontSize: AppFontSize(context).normalTextSize,
                     fontFamily: AppFontStyle().fontRegular,
@@ -122,7 +124,7 @@ class _JobOpportunityDetailScreenState extends State<JobOpportunityDetailScreen>
                       borderRadius: BorderRadius.circular(5),
                       color: AppTheme().disableTheme,
                     ),
-                    child: data.image!.isEmpty
+                    child: data.first.images!.isEmpty
                         ? shimmerLoadingWidget(
                             width: double.infinity,
                             height: isTablet ? 300 : 300,
@@ -130,7 +132,7 @@ class _JobOpportunityDetailScreenState extends State<JobOpportunityDetailScreen>
                             color: AppTheme().disableTheme,
                           )
                         : customImageView(
-                            imageUrl: data.image ?? '',
+                            imageUrl: data.first.images ?? '',
                             fit: BoxFit.contain,
                             borderRadius: 5,
                           ),

@@ -1,4 +1,4 @@
-import 'package:beltei_is_app/models/home/banner_model.dart';
+import 'package:beltei_is_app/models/menus/banner/banner_model.dart';
 import 'package:beltei_is_app/services/base_api_service.dart';
 import 'package:get/get.dart';
 

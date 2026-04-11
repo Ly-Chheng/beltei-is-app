@@ -8,17 +8,27 @@ import 'package:http/http.dart' as http;
 
 class BaseApiService extends GetConnect {
   final String baseurl = Env.apiBELTEIISBaseUrl;
+  final String baseurlSMSParent = Env.API_URL_SYS_PARENT;
+  final String baseurlSMSStudent = Env.API_URL_SYS_STUDENT;
+  final String baseurlSMSPayment = Env.API_URL_SYS_PAYMENT;
+
   final accessToken = GlobalConfig.accessToken;
   final refreshToken = GlobalConfig.refreshToken;
+  final smsRefreshToken = GlobalConfig.smsRefreshToken;
 
+  /// =================================
+  /// UPLOAD IMAGE
+  /// =================================
   Future<dynamic> uploadMultipart({
     required String endpoint,
-    Map<String, String>? fields,
     File? file,
+    String? testUrl,
     String fileFieldName = 'profile',
+    BaseUrl? baseUrl = BaseUrl.school,
+    Map<String, String>? fields,
     Map<String, String>? additionalHeaders,
   }) async {
-    final url = Uri.parse('$baseurl$endpoint');
+    final url = Uri.parse(testUrl ?? '${baseUrl?.url}$endpoint');
     final request = http.MultipartRequest('POST', url);
 
     request.headers.addAll({
@@ -44,31 +54,40 @@ class BaseApiService extends GetConnect {
     return _returnResponse(response);
   }
 
+  /// =================================
+  /// NORMAL REQUEST
+  /// =================================
   Future<dynamic> requests({
     required String endpoint,
-    String? testUrl,
+    required Method? method,
     Map<String, dynamic>? body,
     Map<String, dynamic>? query,
-    required Method? method,
     Map<String, String>? headers,
-    String? language,
     bool isRefreshToken = false,
+    String? testUrl,
+    String? language,
+    BaseUrl? baseUrl = BaseUrl.school, // parent | student | payment | school
   }) async {
-    final fullUrl = Uri.parse(testUrl ?? '$baseurl$endpoint');
     var localLang = Get.locale?.languageCode;
-    if (localLang == 'km') localLang = 'kh';
+    if (localLang == 'km' && (baseUrl == BaseUrl.school)) localLang = 'kh';
+
+    final fullUrl = Uri.parse(testUrl ?? '${baseUrl?.url}$endpoint');
+    final acceptLanguage = language != null && language.isNotEmpty ? language : localLang ?? 'kh';
+    final newsAccessToken = accessToken != null ? 'Bearer $accessToken' : '';
+    final newsRefreshToken = refreshToken != null ? 'Bearer $refreshToken' : '';
+    final userAgent = isRefreshToken ? newsRefreshToken : newsAccessToken;
+
     final defaultHeaders = {
-      'Content-Type': 'application/json',
       'Accept': 'application/json',
-      'User-Agent': isRefreshToken
-          ? 'Bearer $refreshToken'
-          : accessToken != null
-              ? 'Bearer $accessToken'
-              : '',
-      'Accept-Language': (language != null && language.isNotEmpty) ? language : localLang ?? 'kh',
+      'Content-Type': 'application/json',
+      'User-Agent': userAgent,
+      'Accept-Language': acceptLanguage,
     };
 
-    // Merge default headers with provided headers
+    if (baseUrl != BaseUrl.school) {
+      defaultHeaders['Authorization'] = 'Bearer $smsRefreshToken';
+    }
+
     final effectiveHeaders = {
       ...defaultHeaders,
       if (headers != null) ...headers,
@@ -97,8 +116,6 @@ class BaseApiService extends GetConnect {
     Map<String, dynamic>? query,
     required Map<String, String> headers,
   }) async {
-    // print(endpoint.replace(queryParameters: query));
-    // Add query parameters to the URL
     final uriWithQuery = query != null ? endpoint.replace(queryParameters: query) : endpoint;
 
     switch (method) {
@@ -171,4 +188,32 @@ enum Method {
   post,
   delete,
   update,
+}
+
+enum BaseUrl {
+  parent,
+
+  /// for SMS
+  student,
+
+  /// for SMS
+  payment,
+
+  /// for SMS
+  school;
+
+  /// for BIS
+
+  String get url {
+    switch (this) {
+      case BaseUrl.parent:
+        return Env.API_URL_SYS_PARENT;
+      case BaseUrl.student:
+        return Env.API_URL_SYS_STUDENT;
+      case BaseUrl.payment:
+        return Env.API_URL_SYS_PAYMENT;
+      case BaseUrl.school:
+        return Env.apiBELTEIISBaseUrl;
+    }
+  }
 }

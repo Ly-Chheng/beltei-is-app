@@ -1,22 +1,23 @@
-import 'package:beltei_is_app/controllers/menus/main_program/school_program_controller.dart';
-import 'package:beltei_is_app/screens/menus/main_program/main_program_detail_screen.dart';
+import 'package:beltei_is_app/controllers/menus/school_program/school_program_controller.dart';
+import 'package:beltei_is_app/screens/menus/school_program/school_program_detail_screen.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
 import 'package:beltei_is_app/widgets/custom_appbar_widget.dart';
 import 'package:beltei_is_app/widgets/custom_view_image.dart';
+import 'package:beltei_is_app/widgets/loading_widget.dart';
 import 'package:beltei_is_app/widgets/no_data_widget.dart';
 import 'package:beltei_is_app/widgets/shimmer_loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class MainProgramScreen extends StatefulWidget {
-  const MainProgramScreen({super.key});
+class SchoolProgramScreen extends StatefulWidget {
+  const SchoolProgramScreen({super.key});
 
   @override
-  State<MainProgramScreen> createState() => _MainProgramScreenState();
+  State<SchoolProgramScreen> createState() => _SchoolProgramScreenState();
 }
 
-class _MainProgramScreenState extends State<MainProgramScreen> {
+class _SchoolProgramScreenState extends State<SchoolProgramScreen> {
   final mainProgramController = Get.put(SchoolProgramController());
 
   @override
@@ -27,7 +28,6 @@ class _MainProgramScreenState extends State<MainProgramScreen> {
 
   Future<void> _refresh() async {
     await Future.delayed(Duration(seconds: 2));
-    // mainProgramController.fetchSchoolProgram();
     await mainProgramController.fetchSchoolProgram(forceRefresh: true);
   }
 
@@ -48,11 +48,11 @@ class _MainProgramScreenState extends State<MainProgramScreen> {
         final statusCode = mainProgramController.mainProgramList.value.code;
 
         if (mainProgramController.mainProgramsIsLoading.value && data == null) {
-          return mainProgramShimmerLoader(context);
+          return loadingWidget(context);
         }
 
         if (statusCode == 404 || data == null || data.isEmpty) {
-          return Expanded(child: noDataWidget(context));
+          return noDataWidget(context);
         }
         return RefreshIndicator(
           onRefresh: _refresh,
@@ -123,7 +123,7 @@ class _MainProgramScreenState extends State<MainProgramScreen> {
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
                                 GestureDetector(
-                                  onTap: () => Get.to(() => MainProgramDetailScreen(
+                                  onTap: () => Get.to(() => SchoolProgramDetailScreen(
                                         webUrl: item.booklet ?? '',
                                         title: 'main_program_detail'.tr,
                                         type: 'pdf',
@@ -149,7 +149,7 @@ class _MainProgramScreenState extends State<MainProgramScreen> {
                                 ),
                                 SizedBox(width: 10),
                                 GestureDetector(
-                                  onTap: () => Get.to(() => MainProgramDetailScreen(
+                                  onTap: () => Get.to(() => SchoolProgramDetailScreen(
                                         webUrl: item.link ?? '',
                                         title: 'main_program_detail'.tr,
                                         type: 'web',

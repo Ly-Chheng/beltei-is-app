@@ -52,9 +52,9 @@ class Data {
     mobile = json['mobile'];
     faceId = json['face_id'];
     email = json['email'];
-    directions = json['direction'];
+    directions = json['directions'];
     orderby = json['orderby'];
-    images = json['image'];
+    images = json['images'];
   }
 
   Map<String, dynamic> toJson() {
@@ -66,9 +66,9 @@ class Data {
     data['mobile'] = mobile;
     data['face_id'] = faceId;
     data['email'] = email;
-    data['direction'] = directions;
+    data['directions'] = directions;
     data['orderby'] = orderby;
-    data['image'] = images;
+    data['images'] = images;
     return data;
   }
 }

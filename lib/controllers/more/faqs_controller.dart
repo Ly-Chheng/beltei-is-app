@@ -4,25 +4,48 @@ import 'package:get/get.dart';
 
 class FaqsController extends GetxController {
   Rx<FAQsModel> faqs = FAQsModel().obs;
-  var isLoading = false.obs;
-  var errorMessage = ''.obs;
 
-  Future<void> fetchFAQs(
-    final String title,
-    final int pagination,
-  ) async {
-    isLoading(true);
+  var isLoading = false.obs;
+  var isLoadingMore = false.obs;
+  var errorMessage = ''.obs;
+  var hasMore = true.obs;
+
+  Future<void> fetchFAQs(int page) async {
+    if (!hasMore.value && page != 1) return;
     try {
+      if (page == 1) {
+        isLoading(true);
+        hasMore(true); // reset on refresh
+      } else {
+        isLoadingMore(true);
+      }
+
       final response = await BaseApiService().requests(
-        endpoint: 'info/faqs?title=$title&pagination=$pagination',
+        endpoint: 'home/getlist-faq?&page=$page',
+        baseUrl: BaseUrl.parent,
         method: Method.get,
       );
-      // print(response);
-      faqs.value = FAQsModel.fromJson(response);
-      isLoading(false);
+
+      final newData = FAQsModel.fromJson(response);
+
+      if (newData.data == null || newData.data!.isEmpty) {
+        hasMore(false);
+      } else {
+        hasMore(true);
+      }
+
+      if (page == 1) {
+        faqs.value = newData;
+        hasMore.value = true;
+      } else {
+        faqs.value.data!.addAll(newData.data!);
+        faqs.refresh();
+      }
     } catch (e) {
-      // print(e);
-      isLoading(true);
+      errorMessage.value = 'somethingWrong'.tr;
+    } finally {
+      isLoading(false);
+      isLoadingMore(false);
     }
   }
 }

@@ -426,6 +426,7 @@ Widget newsListLoading(int numCard, BuildContext context) {
   final isTablet = context.isTablet;
   return SingleChildScrollView(
     physics: const NeverScrollableScrollPhysics(),
+    padding: EdgeInsets.all(10),
     child: ListView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,

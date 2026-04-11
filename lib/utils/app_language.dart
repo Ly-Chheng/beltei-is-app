@@ -54,19 +54,13 @@ class AppTranslations extends Translations {
 
           // main program
           'main_program_detail': 'Main Program Detail',
+          'price_list': 'Price List',
+          'choose_program': 'Please Select Program',
 
           // Contact
           'tel': 'Tel : ',
           'mobile_tel': 'Mobile : ',
           'email_contact': 'Email : ',
-
-          // On-Boarding Screen
-          'on_bording_page_1': 'Comprehensive Learning',
-          'on_bording_page_1_des': 'Provides a complete learning program including General Education, English , and Chinese from beginner to advanced levels.',
-          'on_bording_page_2': 'Flexible Learning',
-          'on_bording_page_2_des': 'Students can access online lessons anytime and anywhere.',
-          'on_bording_page_3': 'Exam Preparation',
-          'on_bording_page_3_des': 'Build confidence for final exams and certification tests through past exercises and summarized lessons.',
 
           // Sign In && Sign Up
           'select_account': 'Please select an account',
@@ -76,6 +70,62 @@ class AppTranslations extends Translations {
           'signin': 'Sign In',
           'login_label': 'Please login to your account',
           'student_id': 'Student ID',
+
+          // Student Dashboard
+          'my_classroom': 'My Classroom',
+          'profile': 'Profile',
+          'achievements': 'Achievements',
+          'school_fee': 'School Fees',
+          'e_wallet': 'Wallet',
+          'attendance': 'Attendance',
+          'class_schedule': 'Class Schedule',
+          'exam_schedule': 'Exam Schedule',
+          'homework': 'Homework',
+          'study_result': 'Study Result',
+          'leave_report': 'Leave Report',
+          'student_resource': 'Resources',
+          'calendar': 'Calendar',
+          'family_profile': 'Family Profile',
+
+          // Profile Info
+          'persion_info': 'Persional Info',
+          'name_kh': 'Name in Khmer',
+          'name_en': 'Name in Latin',
+          'occupation': 'Occupation',
+          'academic_info': 'Academic Info',
+          'grade_level': 'Grade / Level',
+          'other_info': 'Other Info',
+
+          // Student Payment
+          'school_payment_warning': 'For tuition fees, only the parent\'s account is eligible for transactions.',
+          'tuition_fees': 'Tuition Payment',
+          'payment_history': 'Payment History',
+          'not_paid': 'Unpaid',
+          'amount_to_paid': 'Amount to be Paid',
+          'view_pre_invoice': 'View Pre-Invoice',
+          'no_payment': 'No Payment Available',
+          "invoice_id": "Invoice Id",
+          'payment_paid': 'Paid',
+          'payment_waiting': 'Pending',
+
+          // Student Attendance
+          'todays_attendance': 'Today\'s Attendance',
+          'present': 'Present',
+          'late': 'Late',
+          'absent': 'Absent',
+          'permission': 'Permission',
+          'view_detail': 'View Detail',
+          'no_attendance': 'No Attendance',
+          'attendance_report': 'Attendance Report',
+          'monthly': 'Monthly',
+          'yearly': 'Term/Yearly',
+          'time_in': 'Time In',
+          'time_out': 'Time Out',
+
+          // CLASSROOM
+          'classroom': 'Classroom',
+          'welcome_back': 'Welcome back!',
+          'please_select_class': 'Please select your class',
 
           'signup': 'Sign Up',
           'first_name': 'Firstname',
@@ -130,7 +180,6 @@ class AppTranslations extends Translations {
           'favorite': 'Favorites',
           'your_favorite': 'Your Favorite Courses',
           'statistic': 'Statistic',
-          'achievements': 'Achievements',
           'study_schedule': 'Study Schedule',
           'todo': 'Todo',
           'downloaded': 'Downloaded',
@@ -229,7 +278,7 @@ class AppTranslations extends Translations {
           "amount_paid": "Amount paid",
           "payment_method": "Payment Method",
           "date_time": "Transaction date",
-          "invoice_id": "Invoice Id",
+
           "purchase_date": "Purchase Date",
           "purchase_status": "Purchase Status",
           "paynow": 'Pay Now',
@@ -262,7 +311,6 @@ class AppTranslations extends Translations {
           // payment
           'invoice': 'Invoice',
           'total_amount': 'Total Amount',
-          'paid': 'Paid',
 
           // other
           'next': 'Next',
@@ -286,7 +334,7 @@ class AppTranslations extends Translations {
           'login_first': 'Please login first',
           'take_photo': 'Take Photo',
           'choose_from_gallery': 'Choose from Gallery',
-          'loading': 'Loading...',
+          'loading': 'Please wait...',
           'instruction': 'Instruction',
           'view': 'View',
           'and': 'and',
@@ -423,19 +471,13 @@ class AppTranslations extends Translations {
 
           // main program
           'main_program_detail': 'កម្មវិធីសិក្សាលម្អិត',
+          'price_list': 'តារាងតម្លៃ',
+          'choose_program': 'សូមជ្រើសរើសកម្មវិធីសិក្សា',
 
           // Contact
           'tel': 'ទូរស័ព្ទលើតុ ៖ ',
           'mobile_tel': 'ទូរស័ព្ទចល័ត ៖ ',
           'email_contact': 'អ៊ីមែល ៖ ',
-
-          // On-Boarding Screen
-          'on_bording_page_1': 'កម្មវិធីសិក្សាពេញលេញ',
-          'on_bording_page_1_des': 'ផ្តល់ជូនកម្មវិធីសិក្សា ដូចជាចំណេះទូទៅ ភាសាអង់គ្លេសទូទៅ និងភាសាចិនទូទៅ ចាប់ពីកម្រិតដំបូង ដល់កម្រិតខ្ពស់',
-          'on_bording_page_2': 'ភាពបត់បែនតាមតម្រូវការ',
-          'on_bording_page_2_des': 'សិស្សានុសិស្សអាចចូលរៀនមេរៀនតាមអនឡាញគ្រប់ពេលវេលា និងគ្រប់ទីកន្លែង',
-          'on_bording_page_3': 'ត្រៀមខ្លួនសម្រាប់ការប្រឡង',
-          'on_bording_page_3_des': 'ពង្រឹងទំនុកចិត្តក្នុងការប្រឡងបញ្ចប់កម្រិត និងប្រឡងសញ្ញាបត្រនានា តាមរយៈការអនុវត្តវិញ្ញាសាចាស់ៗ និងមេរៀនសង្ខេបៗ',
 
           // Sign In && Sign Up
           'select_account': 'សូមជ្រើសរើសគណនី',
@@ -446,14 +488,71 @@ class AppTranslations extends Translations {
           'login_label': 'សូមចូលទៅកាន់គណនីរបស់អ្នក',
           'student_id': 'លេខសំគាល់​សិស្ស',
 
+          // Studnet Dasboard
+          'my_classroom': 'ថ្នាក់រៀនខ្ញុំ',
+          'profile': 'ប្រវត្តិរូប',
+          'achievements': 'សមិទ្ធផល',
+          'school_fee': 'ថ្លៃ​សិក្សា',
+          'e_wallet': 'កាបូបលុយ',
+          'attendance': 'វត្តមាន',
+          'class_schedule': 'កាលវិភាគ',
+          'exam_schedule': 'កាលវិភាគប្រឡង',
+          'homework': 'កិច្ចការផ្ទះ',
+          'study_result': 'លទ្ធផលសិក្សា',
+          'leave_report': 'របាយការណ៍សុំច្បាប់',
+          'student_resource': 'ធនធានសិក្សា',
+          'calendar': 'ប្រតិទិន',
+          'family_profile': 'ប្រវត្តិរូបគ្រួសារ',
+
+          // Profile Info
+          'persion_info': 'ព័ត៌មានផ្ទាល់ខ្លួន',
+          'name_kh': 'ឈ្មោះជាភាសាខ្មែរ',
+          'name_en': 'ឈ្មោះជាអក្សរឡាតាំង',
+          'occupation': 'មុខរបរ',
+          'academic_info': 'ព័ត៌មានការសិក្សា',
+          'grade_level': 'ថ្នាក់ / កម្រិត',
+          'other_info': 'ព័ត៌មានផ្សេងៗ',
+
+          // Student Payment
+          'school_payment_warning': 'សម្រាប់ការបង់ប្រាក់ថ្លៃសិក្សាមានតែគណនីអ្នកអាណាព្យាបាលតែប៉ុណ្ណោះ ដែលមានសិទ្ធិធ្វើប្រតិបត្តិការ',
+          'tuition_fees': 'ការទូទាត់ថ្លៃសិក្សា',
+          'payment_history': 'ប្រវត្តិទូទាត់',
+          'not_paid': 'មិនទាន់បង់',
+          'amount_to_paid': 'ចំនួនទឹកប្រាក់ដែលត្រូវទូទាត់',
+          'view_pre_invoice': 'មើលវិក្កយបត្រ',
+          'no_payment': 'មិនមានការទូទាត់',
+          'invoice_id': "លេខវិក្កយបត្រ",
+          'payment_paid': 'បានទូទាត់រួច',
+          'payment_waiting': 'កំពុងរងចាំ',
+
+          // Student Attendance
+          'todays_attendance': 'វត្តមានថ្ងៃនេះ',
+          'present': 'វត្តមាន',
+          'late': 'មកយឺត',
+          'absent': 'អវត្តមាន',
+          'permission': 'សុំច្បាប់',
+          'view_detail': 'មើលលម្អិត',
+          'no_attendance': 'មិនទាន់កំណត់',
+          'attendance_report': 'របាយការណ៍វត្តមាន',
+          'monthly': 'ប្រចាំខែ',
+          'yearly': 'វគ្គសិក្សា/ប្រចាំឆ្នាំ',
+          'time_in': 'ម៉ោងចូល',
+          'time_out': 'ម៉ោងចេញ',
+
+          // CLASSROOM
+          'classroom': 'ថ្នាក់រៀន',
+          'welcome_back': 'សូមស្វាគមន៍មកវិញ!',
+          'please_select_class': 'សូមជ្រើសរើសវគ្គសិក្សារបស់អ្នក',
+
+          'password': 'ពាក្យសម្ងាត់',
           'signup': 'ចុះឈ្មោះ',
+          'confirm_password': 'បញ្ជាក់ពាក្យសម្ងាត់',
+
           'first_name': 'នាមខ្លួន',
           'last_name': 'នាមត្រកូល',
           'signin_msg': 'សូមស្វាគមន៍! សូមចូលគណនីរបស់អ្នក',
           'signup_msg': 'សូមចុះឈ្មោះដើម្បីបង្កើតគណនីរបស់អ្នក',
           'email_phone': 'អ៊ីមែល ឬលេខទូរស័ព្ទ',
-          'password': 'ពាក្យសម្ងាត់',
-          'confirm_password': 'បញ្ជាក់ពាក្យសម្ងាត់',
           'forget_pw': 'ភ្លេចពាក្យសម្ងាត់',
           'or_signin': 'ឬចូលគណនីជាមួយ',
           'or_signup': 'ឬចុះឈ្មោះជាមួយ',
@@ -499,7 +598,6 @@ class AppTranslations extends Translations {
           'favorite': 'ចូលចិត្ត',
           'your_favorite': 'វគ្គសិក្សាបានចូលចិត្ត​',
           'statistic': 'ស្ថិតិ',
-          'achievements': 'សមិទ្ធិផល',
           'study_schedule': 'កាលវិភាគសិក្សា',
           'todo': 'បញ្ជីការងារ',
           'downloaded': 'បានទាញយក',
@@ -598,7 +696,6 @@ class AppTranslations extends Translations {
           "amount_paid": "ចំនួនទឹកប្រាក់ដែលបានទូទាត់",
           "payment_method": "វិធីសាស្ត្រទូទាត់",
           "date_time": "កាលបរិច្ឆេទ",
-          "invoice_id": "លេខវិក្កយបត្រ",
           "purchase_date": "កាលបរិច្ឆេទការទិញ",
           "purchase_status": "ស្ថានភាពការទិញ",
           "paynow": 'ទូទាត់ឥឡូវនេះ',
@@ -631,7 +728,6 @@ class AppTranslations extends Translations {
           // payment
           'invoice': 'វិក្កយបត្រ',
           'total_amount': 'តម្លៃសរុប',
-          'paid': 'បានទិញ',
 
           // other
           'next': 'បន្ត',
@@ -655,7 +751,7 @@ class AppTranslations extends Translations {
           'login_first': 'សូមចូលគណនីរបស់អ្នកជាមុនសិន',
           'take_photo': 'ថតរូបភាព',
           'choose_from_gallery': 'ជ្រើសរើសរូបភាព',
-          'loading': 'កំពុងផ្ទុក...',
+          'loading': 'សូមរង់ចាំបន្តិច...',
           'instruction': 'ការណែនាំ',
           'view': 'មើល',
           'and': 'និង',
@@ -792,19 +888,13 @@ class AppTranslations extends Translations {
 
           // main program
           'main_program_detail': '主要课程详情',
+          'price_list': '学费表',
+          'choose_program': '请选择学习课程',
 
           // Contact
           'tel': '电话号码 : ',
           'mobile_tel': '手机号码 : ',
           'email_contact': '电子邮件 : ',
-
-          // On-Boarding Screen
-          'on_bording_page_1': '综合学习',
-          'on_bording_page_1_des': '提供完整的学习课程，包括普通教育、英问和中文课程，从初级到高级',
-          'on_bording_page_2': '灵活学习',
-          'on_bording_page_2_des': '学生可随时随地访问在线课程。',
-          'on_bording_page_3': '备考',
-          'on_bording_page_3_des': '通过历年练习题和课程总结，帮助学生为期末考试和认证测试建立信心。',
 
           // Sign In && Sign Up
           'select_account': '请选择账户',
@@ -814,6 +904,62 @@ class AppTranslations extends Translations {
           'signin': '登录',
           'login_label': '请登录您的账户t',
           'student_id': '学号',
+
+          // Student Dashboard
+          'my_classroom': '我的课堂',
+          'profile': '个人信息',
+          'achievements': '成绩',
+          'school_fee': '学费',
+          'e_wallet': '钱包',
+          'attendance': '考勤',
+          'class_schedule': '课程表',
+          'exam_schedule': '考试时间',
+          'homework': '家庭作业',
+          'study_result': '学习成绩',
+          'leave_report': '请假报告',
+          'student_resource': '资源',
+          'calendar': '日历',
+          'family_profile': '家庭信息',
+
+          // Profile Info
+          'persion_info': '个人信息',
+          'name_kh': '柬文名',
+          'name_en': '英文名',
+          'occupation': '职业',
+          'academic_info': '学习资讯',
+          'grade_level': '年级​ / 等级',
+          'other_info': '其他信息',
+
+          // Student Payment
+          'school_payment_warning': '对于学费支付，只有家长的账户才有资格进行交易。',
+          'tuition_fees': 'Tuition Payment',
+          'payment_history': '支付记录',
+          'not_paid': '未付',
+          'amount_to_paid': '应付金额',
+          'view_pre_invoice': '检查预发票',
+          'no_payment': '无需付款',
+          'invoice_id': "发票编号",
+          'payment_paid': '已付款',
+          'payment_waiting': '待付款',
+
+          // Student Attendance
+          'todays_attendance': '今天出席',
+          'present': '出勤',
+          'late': '迟到',
+          'absent': '缺勤',
+          'permission': '请假',
+          'view_detail': '查看详情',
+          'no_attendance': '未设置',
+          'attendance_report': '考勤报告',
+          'monthly': '每月',
+          'yearly': '课程/年度',
+          'time_in': '登录时间',
+          'time_out': '退出时间',
+
+          // CLASSROOM
+          'classroom': '教室',
+          'welcome_back': '欢迎回来！',
+          'please_select_class': '请选择您的课程',
 
           'signup': '注册',
           'first_name': '名字',
@@ -868,7 +1014,6 @@ class AppTranslations extends Translations {
           'favorite': '喜欢',
           'your_favorite': '您喜欢的课程',
           'statistic': '统计',
-          'achievements': '成就',
           'study_schedule': '学习课程表',
           'todo': '待办事项',
           'downloaded': '已下载',
@@ -967,7 +1112,7 @@ class AppTranslations extends Translations {
           "amount_paid": "已付金额",
           "payment_method": "付款方式",
           "date_time": "交易日期",
-          "invoice_id": "发票编号",
+
           "purchase_date": "购买日期",
           "purchase_status": "购买状态",
           "paynow": '立即支付',
@@ -1001,7 +1146,6 @@ class AppTranslations extends Translations {
           // payment
           'invoice': '发票',
           'total_amount': '总价',
-          'paid': '已付款',
 
           // other
           'next': '下一个',
@@ -1025,7 +1169,7 @@ class AppTranslations extends Translations {
           'login_first': '请先登录',
           'take_photo': '拍照',
           'choose_from_gallery': '从相册选择',
-          'loading': '加载中...',
+          'loading': '请稍候...',
           'instruction': '指南',
           'view': '观看',
           'and': '和',

@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'package:beltei_is_app/configs/globle_config.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
@@ -36,18 +38,6 @@ class NotiService {
       iOS: initSettingsIOS,
     );
 
-    // Tap handler work on ### ANDROID
-    // await notificationsPlugin.initialize(
-    //   initSettings,
-    //   onDidReceiveNotificationResponse: onDidReceiveNotificationResponse,
-    //   (NotificationResponse response) {
-    //     final payload = response.payload;
-    //     if (payload == 'todo') {
-    //       Get.toNamed('/todolist');
-    //     }
-    //   },
-    // );
-
     // Initialize with tap handler
     await notificationsPlugin.initialize(
       initSettings,
@@ -80,16 +70,6 @@ class NotiService {
       }
     }
   }
-
-  // Handle notification taps
-  // void _onNotificationTap(NotificationResponse response) {
-  //   final payload = response.payload;
-  //   debugPrint('Tapped notification with payload: $payload');
-
-  //   if (payload == 'todo') {
-  //     Get.toNamed('/todolist');
-  //   }
-  // }
 
   // Notification details
   NotificationDetails notificationDetails() {
@@ -213,5 +193,64 @@ class NotiService {
       debugPrint('notification payload: $payload');
     }
     Get.toNamed('/todolist');
+  }
+}
+
+class FirebaseNotificationService {
+  final FirebaseMessaging _messaging = FirebaseMessaging.instance;
+  final storage = GlobalConfig();
+
+  Future<void> initNotification() async {
+    // final accessToken = GlobalConfig.accessToken;
+    // final refreshToken = GlobalConfig.refreshToken;
+    // final smsRefreshToken = GlobalConfig.smsRefreshToken;
+
+    // print("📞 Notification: \n Access($accessToken), \n SMS($smsRefreshToken), \n Refresh($refreshToken)");
+
+    NotificationSettings settings = await _messaging.requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
+
+    if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+      debugPrint('User granted permission');
+
+      String? token;
+
+      if (Platform.isIOS) {
+        String? apnsToken = await _messaging.getAPNSToken();
+
+        if (apnsToken == null) {
+          await Future.delayed(const Duration(seconds: 3));
+          apnsToken = await _messaging.getAPNSToken();
+        }
+
+        if (apnsToken != null) {
+          token = await _messaging.getToken();
+        } else {
+          debugPrint("APNS Token still null - Check Xcode Capabilities & Certificates");
+        }
+      } else {
+        token = await _messaging.getToken();
+      }
+
+      if (token != null) {
+        await GlobalConfig.saveTokens(valueFcm: token);
+      } else {
+        debugPrint("មិនទាន់អាចយក FCM Token បានទេ");
+      }
+
+      _initPushNotifications();
+    } else {
+      debugPrint('User declined or has not accepted permission');
+    }
+  }
+
+  void _initPushNotifications() {
+    // Handle notification when app is in foreground
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      debugPrint("Received foreground message: ${message.notification?.title}");
+    });
   }
 }

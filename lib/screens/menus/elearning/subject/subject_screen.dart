@@ -1,0 +1,181 @@
+import 'package:beltei_is_app/controllers/elearning/subject/subject_controller.dart';
+import 'package:beltei_is_app/models/menus/elearning/subject/subject_model.dart';
+import 'package:beltei_is_app/screens/menus/elearning/lessons/lesson_screen.dart';
+import 'package:beltei_is_app/utils/app_color.dart';
+import 'package:beltei_is_app/utils/app_fonts.dart';
+import 'package:beltei_is_app/widgets/custom_appbar_widget.dart';
+import 'package:beltei_is_app/widgets/custom_view_image.dart';
+import 'package:beltei_is_app/widgets/loading_widget.dart';
+import 'package:beltei_is_app/widgets/no_data_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:percent_indicator/linear_percent_indicator.dart';
+
+class SubjectScreen extends StatefulWidget {
+  final String title;
+  final int gradeLevelId;
+  final bool isPaid;
+  const SubjectScreen({
+    super.key,
+    required this.title,
+    required this.gradeLevelId,
+    required this.isPaid,
+  });
+
+  @override
+  State<SubjectScreen> createState() => _SubjectScreenState();
+}
+
+class _SubjectScreenState extends State<SubjectScreen> {
+  final _subjectController = Get.put(SubjectController());
+
+  // INIT STATE
+  @override
+  void initState() {
+    super.initState();
+    Get.find<SubjectController>().fetchSubject(widget.gradeLevelId);
+  }
+
+  // FUNTION HANDLE REFRESH
+  Future<void> _refresh() async {
+    await Future.delayed(Duration(seconds: 1));
+    _subjectController.fetchSubject(widget.gradeLevelId, forceRefresh: true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isTablet = context.isTablet;
+
+    return Scaffold(
+      /// APPBAR SECTION
+      appBar: customAppBar(title: widget.title, context: context),
+
+      // BODY SECTION
+      body: Obx(() {
+        final data = _subjectController.subjectList.value.data;
+        final statusCode = _subjectController.subjectList.value.code;
+
+        if (_subjectController.isLoading.value && data == null) return loadingWidget(context);
+        if (statusCode == 404 || data == null || data.isEmpty) return Expanded(child: noDataWidget(context));
+
+        // SUB CATEGORY SECTION
+        return RefreshIndicator(
+          onRefresh: () => _refresh(),
+          backgroundColor: AppColor().primaryColor,
+          color: AppColor().lightCard,
+          strokeWidth: 3,
+          child: ListView(
+            padding: EdgeInsets.symmetric(horizontal: isTablet ? 12 : 8),
+            children: [
+              ...data.map((subject) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 20),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          // SUBJECT TITLE
+                          Flexible(
+                            child: Text("${subject.subTypeTitle}",
+                                style: TextStyle(
+                                  fontSize: AppFontSize(context).descriptionLargeSize - 1,
+                                  fontFamily: AppFontStyle().fontMedium,
+                                  color: AppColor().infoColor,
+                                )),
+                          ),
+                          SizedBox(width: 10),
+                          Icon(Icons.menu_book_rounded, color: AppColor().infoColor, size: 20),
+                        ],
+                      ),
+                    ),
+                    ...subject.subjects!.map((sub) {
+                      return _subjectListWidget(context, sub, widget.isPaid, widget.gradeLevelId, widget.title);
+                    })
+                  ],
+                );
+              }),
+              SizedBox(height: 100),
+            ],
+          ),
+        );
+      }),
+    );
+  }
+}
+
+// SUBJECT CARD LIST
+Widget _subjectListWidget(BuildContext context, Subjects sub, bool isPaid, int gradeLevelId, String gradeLevelTitle) {
+  final subjectController = Get.put(SubjectController());
+  return GestureDetector(
+    onTap: () => Get.to(LessonScreen(
+      courseTitle: sub.subject ?? '',
+      subjectId: sub.id ?? 1,
+      enrolled: isPaid,
+      isExtra: sub.isExtra ?? 0,
+      isFavorite: sub.bookmarks ?? 0,
+    ))?.then((_) {
+      subjectController.fetchSubject(gradeLevelId);
+    }),
+    child: Container(
+      padding: EdgeInsets.only(right: 15),
+      margin: EdgeInsets.only(bottom: 7),
+      decoration: BoxDecoration(
+          border: Border.all(
+            color: AppTheme().borderTheme,
+            width: 1,
+          ),
+          color: AppTheme().cardTheme,
+          borderRadius: BorderRadius.circular(8)),
+      child: Row(
+        children: [
+          customImageView(
+            imageUrl: sub.thumbnail.toString(),
+            width: context.isTablet ? 200 : 140,
+            height: context.isTablet ? 110 : 80,
+            radius: 5,
+            borderRadius: 5,
+            fit: BoxFit.fill,
+          ),
+          SizedBox(width: 20),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(sub.subject.toString(),
+                    style: TextStyle(
+                      fontSize: AppFontSize(context).normalTextSize,
+                      fontFamily: AppFontStyle().fontMedium,
+                      color: AppTheme().textTheme,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2),
+                SizedBox(height: isPaid ? 8 : 0),
+                if (isPaid)
+                  LinearPercentIndicator(
+                    // percent: double.parse('20') / 100,
+                    percent: double.parse(sub.progress.toString()) / 100,
+                    barRadius: const Radius.circular(10),
+                    progressColor: AppColor().primaryColor,
+                    padding: EdgeInsets.only(right: 20),
+                    lineHeight: 7.0,
+                    animation: true,
+                    trailing: Text(
+                      sub.progress.toString(),
+                      style: TextStyle(
+                        fontSize: AppFontSize(context).subNormalSize,
+                        color: AppTheme().textTheme,
+                        fontFamily: AppFontStyle().fontMedium,
+                      ),
+                    ),
+                    backgroundColor: AppColor().primaryColor.withOpacity(0.2),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}

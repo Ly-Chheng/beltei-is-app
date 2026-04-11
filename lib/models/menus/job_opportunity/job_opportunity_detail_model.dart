@@ -1,14 +1,19 @@
 class JobOpportunityDetailModel {
   int? code;
   String? message;
-  Data? data;
+  List<Data>? data;
 
   JobOpportunityDetailModel({this.code, this.message, this.data});
 
   JobOpportunityDetailModel.fromJson(Map<String, dynamic> json) {
     code = json['code'];
     message = json['message'];
-    data = json['data'] != null ? Data.fromJson(json['data']) : null;
+    if (json['data'] != null) {
+      data = <Data>[];
+      json['data'].forEach((v) {
+        data!.add(Data.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -16,7 +21,7 @@ class JobOpportunityDetailModel {
     data['code'] = code;
     data['message'] = message;
     if (this.data != null) {
-      data['data'] = this.data!.toJson();
+      data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -26,16 +31,16 @@ class Data {
   int? id;
   String? title;
   String? description;
-  String? image;
+  String? images;
   String? share;
 
-  Data({this.id, this.title, this.description, this.image, this.share});
+  Data({this.id, this.title, this.description, this.images, this.share});
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
     description = json['description'];
-    image = json['image'];
+    images = json['images'];
     share = json['share'];
   }
 
@@ -44,7 +49,7 @@ class Data {
     data['id'] = id;
     data['title'] = title;
     data['description'] = description;
-    data['image'] = image;
+    data['images'] = images;
     data['share'] = share;
     return data;
   }

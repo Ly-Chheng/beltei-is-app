@@ -142,7 +142,7 @@ void buildLanguageDialog(BuildContext context) {
             ),
             SizedBox(height: 10),
             Text(
-              'reset_password_description'.tr,
+              'change_lang_subtitle'.tr,
               style: TextStyle(
                 fontSize: AppFontSize(context).normalTextSize,
                 fontFamily: AppFontStyle().fontRegular,

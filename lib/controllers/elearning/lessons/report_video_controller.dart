@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:beltei_is_app/models/elearning/lessons/report_video_model.dart';
+import 'package:beltei_is_app/models/menus/elearning/lessons/report_video_model.dart';
 import 'package:beltei_is_app/services/base_api_service.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';

@@ -1,6 +1,6 @@
 class LoginModel {
   int? code;
-  dynamic message;
+  String? message;
   Data? data;
 
   LoginModel({this.code, this.message, this.data});
@@ -23,23 +23,32 @@ class LoginModel {
 }
 
 class Data {
+  String? idCard;
+  String? fullname;
   String? accessToken;
   String? refreshToken;
-  bool? survey;
+  String? deviceId;
+  bool? isPasswordChanged;
 
-  Data({this.accessToken, this.refreshToken, this.survey});
+  Data({this.idCard, this.fullname, this.accessToken, this.refreshToken, this.deviceId, this.isPasswordChanged});
 
   Data.fromJson(Map<String, dynamic> json) {
+    idCard = json['id_card'];
+    fullname = json['fullname'];
     accessToken = json['access_token'];
     refreshToken = json['refresh_token'];
-    survey = json['survey'];
+    deviceId = json['device_id'];
+    isPasswordChanged = json['is_password_changed'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['id_card'] = idCard;
+    data['fullname'] = fullname;
     data['access_token'] = accessToken;
     data['refresh_token'] = refreshToken;
-    data['survey'] = survey;
+    data['device_id'] = deviceId;
+    data['is_password_changed'] = isPasswordChanged;
     return data;
   }
 }

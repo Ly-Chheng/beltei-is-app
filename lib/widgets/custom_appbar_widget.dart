@@ -10,6 +10,7 @@ AppBar customAppBar({
   final Color? titleColor,
   final Widget? leading,
   List<Widget>? actions,
+  PreferredSize? bottomWidget,
   required BuildContext context,
   final bool isLeading = true,
   void Function()? onTap,
@@ -32,10 +33,7 @@ AppBar customAppBar({
     elevation: 2,
     leading: isLeading
         ? GestureDetector(
-            onTap: onTap ??
-                () {
-                  Navigator.pop(context);
-                },
+            onTap: onTap ?? () => Navigator.pop(context),
             child: Icon(
               Platform.isAndroid ? Icons.arrow_back : Icons.arrow_back_ios,
               color: leadingColor ?? Colors.white,
@@ -43,5 +41,6 @@ AppBar customAppBar({
           )
         : leading,
     actions: actions,
+    bottom: bottomWidget,
   );
 }

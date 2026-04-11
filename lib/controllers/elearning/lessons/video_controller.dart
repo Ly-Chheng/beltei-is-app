@@ -24,7 +24,7 @@ class VideoController extends GetxController {
   RxBool isReload = false.obs;
   RxBool isFullscreen = false.obs;
   RxInt lessonStatusCode = 200.obs;
-  RxBool isExtra = false.obs;
+  RxInt isExtra = 0.obs;
 
   // manage video
   RxString videoTitle = "".obs;
@@ -51,8 +51,8 @@ class VideoController extends GetxController {
     final controller = flickManager.value?.flickVideoManager?.videoPlayerController;
     if (controller != null && controller.value.isInitialized) {
       final seconds = controller.value.position.inSeconds;
-      isExtra.value ? null : await _videoLessonController.handleVideoTracking(videoId.value, seconds);
-      isExtra.value ? null : await _videoLessonController.fetchVideoLesson(courseId.value, page.value);
+      isExtra.value == 1 ? null : await _videoLessonController.handleVideoTracking(videoId.value, seconds);
+      isExtra.value == 1 ? null : await _videoLessonController.fetchVideoLesson(courseId.value, page.value);
     }
   }
 
@@ -94,7 +94,7 @@ class VideoController extends GetxController {
   // FUNCTION HANDLE CHANGE VIDEO
   Future<void> changeVideo(
     String newVideoUrl, {
-    int? lastPosition,
+    // int? lastPosition,
     int? previousVideoId,
     int? pagination,
     BuildContext? context,
@@ -117,7 +117,7 @@ class VideoController extends GetxController {
         await oldController.pause();
         final secondsWatched = oldController.value.position.inSeconds;
 
-        isExtra.value ? null : await _videoLessonController.handleVideoTracking(previousVideoId ?? videoId.value, secondsWatched);
+        isExtra.value == 1 ? null : await _videoLessonController.handleVideoTracking(previousVideoId ?? videoId.value, secondsWatched);
         if (_videoLessonController.videoTracking.value.code == 200) {
           _videoLessonController.fetchVideoLesson(courseId.value, page.value);
         }
@@ -136,18 +136,18 @@ class VideoController extends GetxController {
         return;
       }
 
-      if (lastPosition != null && lastPosition > 0) {
-        final duration = newController.value.duration;
-        final seekTo = Duration(seconds: lastPosition);
-        if (seekTo < duration) {
-          await newController.seekTo(seekTo);
-          final secondsWatcheds = newController.value.position.inSeconds;
-          isExtra.value ? null : await _videoLessonController.handleVideoTracking(videoId.value, secondsWatcheds);
-          if (_videoLessonController.videoTracking.value.code == 200) {
-            _videoLessonController.fetchVideoLesson(courseId.value, page.value);
-          }
-        }
-      }
+      // if (lastPosition != null && lastPosition > 0) {
+      //   final duration = newController.value.duration;
+      //   final seekTo = Duration(seconds: lastPosition);
+      //   if (seekTo < duration) {
+      //     await newController.seekTo(seekTo);
+      //     final secondsWatcheds = newController.value.position.inSeconds;
+      //     isExtra.value == 1 ? null : await _videoLessonController.handleVideoTracking(videoId.value, secondsWatcheds);
+      //     if (_videoLessonController.videoTracking.value.code == 200) {
+      //       _videoLessonController.fetchVideoLesson(courseId.value, page.value);
+      //     }
+      //   }
+      // }
 
       final newFlickManager = FlickManager(
         videoPlayerController: newController,
@@ -159,25 +159,25 @@ class VideoController extends GetxController {
           Future.delayed(Duration(milliseconds: 300));
           if (isDisposed) return;
           final secondsWatched = newController.value.position.inSeconds;
-          final list = _videoLessonController.videoLesson.value.data ?? [];
-          final currentIndex = list.indexWhere((video) => video.id == videoId.value);
-          isExtra.value ? null : await _videoLessonController.handleVideoTracking(videoId.value, secondsWatched);
-          if (currentIndex != -1 && currentIndex + 1 < list.length) {
-            final nextVideo = list[currentIndex + 1];
-            final isFree = nextVideo.free != 0;
-            final isPaid = nextVideo.paid == true;
-            if (isPaid || isFree) {
-              videoTitle.value = nextVideo.title ?? '';
-              videoUrl.value = nextVideo.video ?? '';
-              videoId.value = nextVideo.id ?? 0;
-              lastPosition = nextVideo.lastPosition ?? 0;
-              changeVideo(nextVideo.video ?? '', lastPosition: nextVideo.lastPosition, previousVideoId: list[currentIndex].id, pagination: page.value, context: context);
-            } else {
-              debugPrint("Next video is locked (not paid & not free)");
-            }
-          } else {
-            debugPrint("No more videos to play");
-          }
+          // final list = _videoLessonController.videoLesson.value.data ?? [];
+          // final currentIndex = list.indexWhere((video) => video.id == videoId.value);
+          isExtra.value == 1 ? null : await _videoLessonController.handleVideoTracking(videoId.value, secondsWatched);
+          // if (currentIndex != -1 && currentIndex + 1 < list.length) {
+          //   final nextVideo = list[currentIndex + 1];
+          //   final isFree = nextVideo.free != 0;
+          //   final isPaid = nextVideo.paid == true;
+          //   if (isPaid || isFree) {
+          //     videoTitle.value = nextVideo.title ?? '';
+          //     videoUrl.value = nextVideo.video ?? '';
+          //     videoId.value = nextVideo.id ?? 0;
+          //     lastPosition = nextVideo.lastPosition ?? 0;
+          //     changeVideo(nextVideo.videos ?? '', lastPosition: nextVideo.lastPosition, previousVideoId: list[currentIndex].id, pagination: page.value, context: context);
+          //   } else {
+          //     debugPrint("Next video is locked (not paid & not free)");
+          //   }
+          // } else {
+          //   debugPrint("No more videos to play");
+          // }
         },
       );
       flickManager.value = newFlickManager;

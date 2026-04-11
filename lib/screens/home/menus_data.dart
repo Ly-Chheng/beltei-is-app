@@ -1,11 +1,12 @@
 import 'package:beltei_is_app/screens/menus/admission/admission_screen.dart';
 import 'package:beltei_is_app/screens/menus/contacts/contact_screen.dart';
+import 'package:beltei_is_app/screens/menus/elearning/program/main_program_screen.dart';
 import 'package:beltei_is_app/screens/menus/facebook_pages/facebooks_pages_screen.dart';
 import 'package:beltei_is_app/screens/menus/history_location/campuses_screen.dart';
 import 'package:beltei_is_app/screens/menus/job_opportunity/job_opportunity_screen.dart';
 import 'package:beltei_is_app/screens/menus/school_program/school_program_screen.dart';
 import 'package:beltei_is_app/screens/menus/news/news_screen.dart';
-import 'package:beltei_is_app/screens/menus/tuition_fee/tuition_fee_screen.dart';
+import 'package:beltei_is_app/screens/menus/tuition_fees/tuition_fees_screen.dart';
 
 List<Map<String, dynamic>> menusTop = [
   {
@@ -21,7 +22,7 @@ List<Map<String, dynamic>> menusTop = [
   {
     'label': 'main_program',
     'icon': 'assets/images/menus/main_program.png',
-    'routeName': MainProgramScreen(),
+    'routeName': SchoolProgramScreen(),
     'isElearning': false,
     'topLeftRadius': 0.0,
     'topRightRadius': 0.0,
@@ -64,7 +65,7 @@ List<Map<String, dynamic>> menusMiddle = [
   {
     'label': '',
     'icon': 'assets/images/menus/elearning.png',
-    'routeName': CampusesScreen(),
+    'routeName': MainProgramScreen(),
     'isElearning': true,
     'topLeftRadius': 0.0,
     'topRightRadius': 0.0,

@@ -22,6 +22,15 @@ AnimatedBottomNavigationBar customNavigationBar({
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           _buildCustomIcon(index == 0 ? 0 : 2, isActive, context),
+          // const SizedBox(height: 4),
+          // Text(
+          //   index == 0 ? "home".tr : "more".tr,
+          //   style: TextStyle(
+          //     color: Colors.grey,
+          //     fontSize: AppFontSize(context).smallSize,
+          //     fontFamily: AppFontStyle().fontRegular,
+          //   ),
+          // ),
         ],
       );
     },
@@ -38,6 +47,7 @@ AnimatedBottomNavigationBar customNavigationBar({
     backgroundColor: Theme.of(context).shadowColor,
     splashColor: Colors.transparent,
     splashRadius: 0,
+    elevation: 0,
   );
 }
 

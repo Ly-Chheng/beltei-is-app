@@ -27,6 +27,7 @@ Widget shimmerLoadingWidget({
 
 Widget shimmerLoadingNotificationDetail(BuildContext context) {
   return SingleChildScrollView(
+    padding: EdgeInsets.all(12),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

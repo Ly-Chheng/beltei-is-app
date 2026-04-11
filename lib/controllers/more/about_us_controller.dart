@@ -1,19 +1,22 @@
 import 'package:beltei_is_app/models/more/about_us_model.dart';
+import 'package:beltei_is_app/models/more/change_language_view_model.dart';
 import 'package:beltei_is_app/services/base_api_service.dart';
 import 'package:get/get.dart';
 
 class AboutUsController extends GetxController {
   Rx<AboutUsModel> about = AboutUsModel().obs;
+
   final Map<String, AboutUsModel> aboutUs = {};
+  final language = Get.put(ChangeLanguageController());
+
   var isLoading = false.obs;
   var errorMessage = ''.obs;
 
-  String _langKey() {
-    return Get.locale?.languageCode == 'km' ? 'kh' : 'en';
-  }
-
   Future<void> fetchAboutUs() async {
-    final lang = _langKey();
+    final lang = language.langKey();
+
+    about.value = AboutUsModel();
+
     if (aboutUs.containsKey(lang)) {
       about.value = aboutUs[lang]!;
       return;
@@ -22,7 +25,7 @@ class AboutUsController extends GetxController {
     isLoading(true);
     try {
       final response = await BaseApiService().requests(
-        endpoint: 'info/about',
+        endpoint: 'info/abouts',
         method: Method.get,
       );
       final model = AboutUsModel.fromJson(response);

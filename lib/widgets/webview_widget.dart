@@ -25,10 +25,9 @@ class _WebviewWidgetState extends State<WebviewWidget> {
     controller = WebViewController()
       ..enableZoom(false)
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setBackgroundColor(AppTheme().backgroundTheme)
       ..loadRequest(Uri.parse(widget.webUrl), headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-        'Accept-Language': Get.locale == const Locale('km', 'KM') ? 'km' : 'en',
+        'Accept-Language': '${Get.locale?.languageCode == 'km' ? 'kh' : Get.locale?.languageCode}',
       })
       ..setNavigationDelegate(
         NavigationDelegate(
@@ -39,6 +38,7 @@ class _WebviewWidgetState extends State<WebviewWidget> {
             isLoading.value = true;
             message.value = error.description;
           },
+          onHttpAuthRequest: (request) {},
         ),
       );
   }
@@ -46,13 +46,18 @@ class _WebviewWidgetState extends State<WebviewWidget> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: false, // Prevent default back behavior
-      onPopInvoked: (didPop) async {
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, dynamic result) async {
         if (didPop) return;
-        if (await controller.canGoBack()) {
-          controller.goBack();
+
+        final bool canGoBack = await controller.canGoBack();
+        if (canGoBack) {
+          await controller.goBack();
         } else {
-          Navigator.of(context).pop(); // Pop the Flutter route
+          // Use the context safely
+          if (context.mounted) {
+            Navigator.of(context).pop();
+          }
         }
       },
       child: Scaffold(
@@ -66,18 +71,13 @@ class _WebviewWidgetState extends State<WebviewWidget> {
               )),
           backgroundColor: AppColor().primaryColor,
           iconTheme: IconThemeData(color: AppColor().lightCard),
-          centerTitle: false,
+          centerTitle: true,
         ),
         body: Obx(() {
           return Stack(
             children: [
               WebViewWidget(controller: controller),
-              if (isLoading.value)
-                Container(
-                    color: AppTheme().backgroundTheme,
-                    child: LoadingMessageWidget(
-                      isLoading: isLoading.value,
-                    )),
+              if (isLoading.value) Container(color: AppTheme().backgroundTheme, child: loadingWidget(context)),
             ],
           );
         }),

@@ -1,5 +1,5 @@
-import 'package:beltei_is_app/controllers/token_remove_controller.dart';
-import 'package:beltei_is_app/models/elearning/lessons/course_document_model.dart';
+import 'package:beltei_is_app/controllers/global/token_remove_controller.dart';
+import 'package:beltei_is_app/models/menus/elearning/lessons/course_document_model.dart';
 import 'package:beltei_is_app/services/base_api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

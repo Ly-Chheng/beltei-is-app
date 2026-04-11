@@ -56,7 +56,7 @@ class CustomTextInput extends StatelessWidget {
         obscureText: obscureText ?? false,
         decoration: InputDecoration(
           filled: filled ?? false,
-          fillColor: filledColor ?? AppColor().lightCard,
+          fillColor: filledColor ?? AppTheme().cardTheme,
           contentPadding: contentPadding ?? EdgeInsets.symmetric(horizontal: 24.0, vertical: context.isTablet ? 16.0 : 14.0),
           prefixIcon: prefixIcon == null
               ? null

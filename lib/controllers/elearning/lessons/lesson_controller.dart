@@ -1,4 +1,4 @@
-import 'package:beltei_is_app/models/elearning/lessons/video_lesson_model.dart';
+import 'package:beltei_is_app/models/menus/elearning/lessons/video_lesson_model.dart';
 import 'package:beltei_is_app/models/message_response_model.dart';
 import 'package:beltei_is_app/services/base_api_service.dart';
 import 'package:get/get.dart';
@@ -15,7 +15,7 @@ class LessonController extends GetxController {
     isLoading(true);
     try {
       final response = await BaseApiService().requests(
-        endpoint: 'subjects/videos?subject_id=$courseID&pagination=$page',
+        endpoint: 'info/lesson?subject_id=$courseID&pagination=$page',
         method: Method.get,
       );
       // print(response);
@@ -34,17 +34,17 @@ class LessonController extends GetxController {
   var videoTrackingErrorMessage = ''.obs;
 
   Future<void> handleVideoTracking(
-    final int videoId,
-    int videoPosition,
+    final int lessonId,
+    final int subjectId,
   ) async {
     isvideoTrackingLoading(true);
     try {
       final body = {
-        'course_video_id': videoId,
-        'last_position': videoPosition,
+        'lesson_id': lessonId,
+        'subject_id': subjectId,
       };
       final response = await BaseApiService().requests(
-        endpoint: 'videos/progress',
+        endpoint: 'student/create-track',
         method: Method.post,
         body: body,
       );

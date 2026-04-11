@@ -26,6 +26,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late final Upgrader upgrader;
   final _bannerController = Get.put(BannerController());
+
   bool bannerAlert = true;
   int currentIndex = 0;
   RxInt selectIndex = 0.obs;
@@ -38,8 +39,9 @@ class _HomeScreenState extends State<HomeScreen> {
       languageCode: 'en',
       durationUntilAlertAgain: Duration.zero,
     );
-    WidgetsBinding.instance.addPostFrameCallback((_) async {});
-    _bannerController.fetchBanners();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      _bannerController.fetchBanners();
+    });
   }
 
   @override
@@ -67,7 +69,6 @@ class _HomeScreenState extends State<HomeScreen> {
       // BODY BLOCK
       body: Obx(() {
         final isPortrait = MediaQuery.of(context).orientation == Orientation.portrait;
-
         // =============
         // PORTRAIT MODE
         // =============
@@ -499,7 +500,7 @@ Widget _buildChangeLanguage(BuildContext context) {
                 Text(item['name'],
                     style: TextStyle(
                       fontFamily: item['name'] == 'English' ? 'Poppins-Regular' : 'Battambang-Regular',
-                      fontSize:AppFontSize(context).smallSize,
+                      fontSize: AppFontSize(context).smallSize,
                       color: AppTheme().textTheme,
                       height: item['name'] == 'ភាសាខ្មែរ' ? 1.3 : 1.1,
                       fontFamilyFallback: [item['key'] == 'en' ? 'Poppins-Regular' : 'Battambang-Regular'],

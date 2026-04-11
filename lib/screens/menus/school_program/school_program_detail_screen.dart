@@ -2,17 +2,17 @@ import 'package:beltei_is_app/widgets/pdf_view_widget.dart';
 import 'package:beltei_is_app/widgets/webview_widget.dart';
 import 'package:flutter/material.dart';
 
-class MainProgramDetailScreen extends StatefulWidget {
+class SchoolProgramDetailScreen extends StatefulWidget {
   final String title;
   final String webUrl;
   final String type;
-  const MainProgramDetailScreen({super.key, required this.title, required this.webUrl, required this.type});
+  const SchoolProgramDetailScreen({super.key, required this.title, required this.webUrl, required this.type});
 
   @override
-  State<MainProgramDetailScreen> createState() => _MainProgramDetailScreenState();
+  State<SchoolProgramDetailScreen> createState() => _SchoolProgramDetailScreenState();
 }
 
-class _MainProgramDetailScreenState extends State<MainProgramDetailScreen> {
+class _SchoolProgramDetailScreenState extends State<SchoolProgramDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
