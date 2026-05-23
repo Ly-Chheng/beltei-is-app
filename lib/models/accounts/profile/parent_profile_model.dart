@@ -26,56 +26,44 @@ class Data {
   String? familyid;
   String? familyCode;
   String? schoolid;
+  String? walletPin;
   String? fatherName;
   String? motherName;
-  String? pinId;
-  String? walletPin;
-  String? phone;
-  String? accountType;
-  String? isChanged;
   String? fatherImage;
   String? motherImage;
+  String? image;
+  String? accountType;
   String? familyQrCode;
   String? familyName;
-  String? image;
-  String? token;
 
   Data({
     this.familyid,
     this.familyCode,
     this.schoolid,
+    this.walletPin,
     this.fatherName,
     this.motherName,
-    this.pinId,
-    this.walletPin,
-    this.phone,
-    this.accountType,
-    this.isChanged,
     this.fatherImage,
     this.motherImage,
+    this.image,
+    this.accountType,
     this.familyQrCode,
     this.familyName,
-    this.image,
-    this.token,
   });
 
   Data.fromJson(Map<String, dynamic> json) {
     familyid = json['familyid'];
     familyCode = json['family_code'];
     schoolid = json['schoolid'];
+    walletPin = json['wallet_pin'];
     fatherName = json['father_name'];
     motherName = json['mother_name'];
-    pinId = json['pin_id'];
-    walletPin = json['wallet_pin'];
-    phone = json['phone'];
-    accountType = json['account_type'];
-    isChanged = json['is_changed'];
     fatherImage = json['father_image'];
     motherImage = json['mother_image'];
+    image = json['image'];
+    accountType = json['account_type'];
     familyQrCode = json['family_qr_code'];
     familyName = json['family_name'];
-    image = json['image'];
-    token = json['token'];
   }
 
   Map<String, dynamic> toJson() {
@@ -83,19 +71,15 @@ class Data {
     data['familyid'] = familyid;
     data['family_code'] = familyCode;
     data['schoolid'] = schoolid;
+    data['wallet_pin'] = walletPin;
     data['father_name'] = fatherName;
     data['mother_name'] = motherName;
-    data['pin_id'] = pinId;
-    data['wallet_pin'] = walletPin;
-    data['phone'] = phone;
-    data['account_type'] = accountType;
-    data['is_changed'] = isChanged;
     data['father_image'] = fatherImage;
     data['mother_image'] = motherImage;
+    data['image'] = image;
+    data['account_type'] = accountType;
     data['family_qr_code'] = familyQrCode;
     data['family_name'] = familyName;
-    data['image'] = image;
-    data['token'] = token;
     return data;
   }
 }

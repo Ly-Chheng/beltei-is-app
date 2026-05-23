@@ -54,15 +54,18 @@ class _PlayerWidgetState extends State<PlayerWidget> {
     final player = players[index]!;
 
     player.onDurationChanged.listen((d) {
+      if (!mounted) return; // Guard
       setState(() => durations[index] = d);
     });
 
     player.onPositionChanged.listen((p) {
+      if (!mounted) return; // Guard
       setState(() => positions[index] = p);
     });
 
     player.onPlayerComplete.listen((_) async {
       await player.stop();
+      if (!mounted) return; // Guard
       setState(() {
         states[index] = PlayerState.stopped;
         positions[index] = Duration.zero;
@@ -70,6 +73,7 @@ class _PlayerWidgetState extends State<PlayerWidget> {
     });
 
     player.onPlayerStateChanged.listen((state) {
+      if (!mounted) return; // Guard
       setState(() => states[index] = state);
     });
   }
@@ -163,7 +167,6 @@ class _PlayerWidgetState extends State<PlayerWidget> {
                           tickMarkShape: SliderTickMarkShape.noTickMark,
                         ),
                         child: Slider(
-                          // value: (audioController.duration.value.inMilliseconds > 0) ? audioController.position.value.inMilliseconds / audioController.position.value.inMilliseconds : 0.0,
                           value: progress,
                           onChanged: (value) {
                             final newPos = Duration(
@@ -194,12 +197,14 @@ class _PlayerWidgetState extends State<PlayerWidget> {
               /// Playback speed button (tap to cycle)
               GestureDetector(
                 onTap: () {
-                  final speeds = [0.5, 1.0, 1.5, 2.0];
-                  final currentIndex = speeds.indexOf(speed);
-                  final nextIndex = (currentIndex + 1) % speeds.length; // loop back to start
-                  final newSpeed = speeds[nextIndex];
+                  final speedOptions = [0.5, 1.0, 1.5, 2.0];
+                  final currentIndex = speedOptions.indexOf(speed);
+                  final nextIndex = (currentIndex + 1) % speedOptions.length;
+                  final newSpeed = speedOptions[nextIndex];
                   players[index]!.setPlaybackRate(newSpeed);
-                  setState(() => speeds[index] = newSpeed);
+                  setState(() {
+                    speeds[index] = newSpeed;
+                  });
 
                   // Show temporary tooltip
                   final overlay = Overlay.of(context);

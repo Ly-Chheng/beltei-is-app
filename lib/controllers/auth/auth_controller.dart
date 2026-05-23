@@ -231,7 +231,6 @@ class AuthController extends GetxController {
           "account": "parent",
         },
       );
-
       loginSMSParentData.value = ParentLoginModel.fromJson(response);
       if (loginSMSParentData.value.code == 200) {
         roleId.value = accountId;

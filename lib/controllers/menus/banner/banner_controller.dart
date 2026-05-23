@@ -24,6 +24,7 @@ class BannerController extends GetxController {
       banners.value = bannerList;
       isLoading(false);
     } catch (e) {
+      print(e);
       isLoading(true);
     }
   }

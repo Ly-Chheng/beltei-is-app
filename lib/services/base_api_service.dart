@@ -38,6 +38,10 @@ class BaseApiService extends GetConnect {
       if (additionalHeaders != null) ...additionalHeaders,
     });
 
+    if (baseUrl != BaseUrl.school) {
+      request.headers['Authorization'] = 'Bearer $smsRefreshToken';
+    }
+
     if (fields != null) {
       request.fields.addAll(fields);
     }
@@ -191,18 +195,10 @@ enum Method {
 }
 
 enum BaseUrl {
-  parent,
-
-  /// for SMS
-  student,
-
-  /// for SMS
-  payment,
-
-  /// for SMS
-  school;
-
-  /// for BIS
+  parent, // for SMS
+  student, // for SMS
+  payment, // for SMS
+  school; // for BIS
 
   String get url {
     switch (this) {

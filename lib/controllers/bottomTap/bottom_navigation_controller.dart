@@ -1,5 +1,5 @@
 import 'package:beltei_is_app/controllers/auth/auth_controller.dart';
-import 'package:beltei_is_app/screens/accounts/parent/parent_dashboard.dart';
+import 'package:beltei_is_app/screens/accounts/parent/dashboard/parent_dashboard.dart';
 import 'package:beltei_is_app/screens/accounts/student/dashboard/student_dashboard.dart';
 import 'package:beltei_is_app/screens/accounts/teacher/teacher_dashboard.dart';
 import 'package:beltei_is_app/screens/auth/auth_screen.dart';

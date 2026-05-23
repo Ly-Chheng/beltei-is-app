@@ -57,7 +57,6 @@ dependencies:
   app_links: ^7.0.0 # use for deeplink
   connectivity_plus: ^7.0.0 # use for check connection
   audioplayers: ^6.5.1 # use for audio player
-  youtube_player_iframe: ^5.2.2
   latext: ^0.5.1
   chewie: ^1.13.0
   animated_text_kit: ^4.3.0
@@ -65,6 +64,8 @@ dependencies:
   flutter_svg: ^2.2.3
   firebase_messaging: ^16.1.1
   fl_chart: ^1.2.0
+  youtube_explode_dart: ^3.0.5
+  youtube_player_iframe: ^6.0.0
 
 # -------------------------------------------------
 
@@ -117,15 +118,15 @@ flutter:
     # Battambang Pro Font
     - family: Battambang-Regular
       fonts:
-        - asset: assets/fonts/Battambang-Regular.ttf
+        - asset: assets/fonts/KantumruyPro-Regular.ttf
 
     - family: Battambang-Medium
       fonts:
-        - asset: assets/fonts/Battambang-Bold.ttf
+        - asset: assets/fonts/KantumruyPro-Medium.ttf
 
     - family: Battambang-Bold
       fonts:
-        - asset: assets/fonts/Battambang-Bold.ttf
+        - asset: assets/fonts/KantumruyPro-Bold.ttf
       
     # Chinese Font
     - family: NotoSansSC-Regular

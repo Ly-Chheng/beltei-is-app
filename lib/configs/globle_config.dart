@@ -17,12 +17,12 @@ class GlobalConfig {
   /// Get tokens at app startup
   static Future<void> GetToken() async {
     try {
-      accessToken = await SecureLocalStorage.instance.read("access_token");
-      refreshToken = await SecureLocalStorage.instance.read("refresh_token");
-      fcmToken = await SecureLocalStorage.instance.read("fcm_token");
-      smsRefreshToken = await SecureLocalStorage.instance.read("sms_refresh_token");
+      accessToken = await SecureLocalStorage.instance.read('access_token');
+      refreshToken = await SecureLocalStorage.instance.read('refresh_token');
+      fcmToken = await SecureLocalStorage.instance.read('fcm_token');
+      smsRefreshToken = await SecureLocalStorage.instance.read('sms_refresh_token');
     } catch (e, st) {
-      debugPrint("GetToken catch: $e\n$st");
+      debugPrint('GetToken catch: $e\n$st');
     }
   }
 
@@ -36,31 +36,31 @@ class GlobalConfig {
   }) async {
     if (valueAccess != null && valueAccess.isNotEmpty) {
       accessToken = valueAccess;
-      await SecureLocalStorage.instance.write("access_token", valueAccess);
+      await SecureLocalStorage.instance.write('access_token', valueAccess);
     }
 
     if (valueRefresh != null && valueRefresh.isNotEmpty) {
       refreshToken = valueRefresh;
-      await SecureLocalStorage.instance.write("refresh_token", valueRefresh);
+      await SecureLocalStorage.instance.write('refresh_token', valueRefresh);
     }
 
     if (valueFcm != null && valueFcm.isNotEmpty) {
       fcmToken = valueFcm;
-      await SecureLocalStorage.instance.write("fcm_token", valueFcm);
+      await SecureLocalStorage.instance.write('fcm_token', valueFcm);
     }
 
     if (valueSmsRefresh != null && valueSmsRefresh.isNotEmpty) {
       smsRefreshToken = valueSmsRefresh;
-      await SecureLocalStorage.instance.write("sms_refresh_token", valueSmsRefresh);
+      await SecureLocalStorage.instance.write('sms_refresh_token', valueSmsRefresh);
     }
   }
 
   /// Clear tokens
   static Future<void> clearTokens() async {
-    await SecureLocalStorage.instance.delete("access_token");
-    await SecureLocalStorage.instance.delete("refresh_token");
-    await SecureLocalStorage.instance.delete("fcm_token");
-    await SecureLocalStorage.instance.delete("sms_refresh_token");
+    await SecureLocalStorage.instance.delete('access_token');
+    await SecureLocalStorage.instance.delete('refresh_token');
+    await SecureLocalStorage.instance.delete('fcm_token');
+    await SecureLocalStorage.instance.delete('sms_refresh_token');
     accessToken = null;
     refreshToken = null;
     fcmToken = null;

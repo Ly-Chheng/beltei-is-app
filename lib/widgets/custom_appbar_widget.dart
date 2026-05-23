@@ -9,6 +9,7 @@ AppBar customAppBar({
   final Color? leadingColor,
   final Color? titleColor,
   final Widget? leading,
+  final bool addShadow = true,
   List<Widget>? actions,
   PreferredSize? bottomWidget,
   required BuildContext context,
@@ -24,13 +25,14 @@ AppBar customAppBar({
       style: TextStyle(
         color: AppColor().lightCard,
         fontSize: AppFontSize(context).subTitleSize,
-        fontFamily: AppFontStyle().fontBold,
+        fontFamily: AppFontStyle().fontMedium,
+        letterSpacing: 0,
       ),
     ),
     automaticallyImplyLeading: false,
     scrolledUnderElevation: 2,
-    shadowColor: AppTheme().cardTheme,
-    elevation: 2,
+    shadowColor: addShadow ? AppColor().primaryColor : Colors.transparent,
+    elevation: 1,
     leading: isLeading
         ? GestureDetector(
             onTap: onTap ?? () => Navigator.pop(context),

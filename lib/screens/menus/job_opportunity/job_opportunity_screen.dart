@@ -51,7 +51,7 @@ class _JobOpportunityScreenState extends State<JobOpportunityScreen> {
           }
 
           if (statusCode == 404 || data == null || data.isEmpty) {
-            return Expanded(child: noDataWidget(context));
+            return noDataWidget(context);
           }
 
           return RefreshIndicator(

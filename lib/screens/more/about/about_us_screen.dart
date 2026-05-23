@@ -1,6 +1,7 @@
 import 'package:beltei_is_app/controllers/more/about_us_controller.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
+import 'package:beltei_is_app/widgets/custom_appbar_widget.dart';
 import 'package:beltei_is_app/widgets/loading_widget.dart';
 import 'package:beltei_is_app/widgets/no_data_widget.dart';
 import 'package:flutter/material.dart';
@@ -27,22 +28,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       //* App Bar
-      appBar: AppBar(
-        title: Text(
-          'about'.tr,
-          style: TextStyle(
-            fontFamily: AppFontStyle().fontMedium,
-            fontSize: AppFontSize(context).titleSize,
-            color: AppColor().lightCard,
-          ),
-        ),
-        backgroundColor: AppColor().primaryColor,
-        scrolledUnderElevation: 0,
-        elevation: 0,
-        automaticallyImplyLeading: true,
-        centerTitle: false,
-        iconTheme: IconThemeData(color: AppColor().lightCard),
-      ),
+      appBar: customAppBar(title: 'about'.tr, context: context),
 
       //* Body
       body: Obx(() {

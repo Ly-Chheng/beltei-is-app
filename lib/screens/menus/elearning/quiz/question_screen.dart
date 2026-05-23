@@ -515,7 +515,8 @@ class _QuestionScreenState extends State<QuestionScreen> with TickerProviderStat
             if (question.image != null && question.image != '')
               Center(
                 child: GestureDetector(
-                  onTap: () => Get.to(() => FullScreenImage(imageUrl: question.image.toString(), typeImage: '')),
+                  onTap: () => showFullScreenImage(question.image.toString(), ''),
+                  // onTap: () => Get.to(() => FullScreenImage(imageUrl: question.image.toString(), typeImage: '')),
                   child: customImageView(
                     imageUrl: question.image.toString(),
                     height: 200,

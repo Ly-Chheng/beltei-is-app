@@ -9,7 +9,6 @@ class AppTranslations extends Translations {
   Map<String, Map<String, String>> get keys => {
         //! English Language
         'en_US': {
-          // navigation bar
           'locale': 'en',
           'home': 'Home',
           'courses': 'Courses',
@@ -126,6 +125,83 @@ class AppTranslations extends Translations {
           'classroom': 'Classroom',
           'welcome_back': 'Welcome back!',
           'please_select_class': 'Please select your class',
+          'please_select_child': 'Please select your child',
+
+          // SCHOOL CALENDAR
+          'week': 'Week',
+          'month': 'Month',
+
+          // STUDENT HOMEWORK
+          'expired': 'Expired',
+          'view_pdf': 'View PDF',
+          'audio': 'Audio',
+          'image': 'Image',
+
+          // Student Course
+          'active_course': 'Active',
+
+          // Studnet Study Result
+          'please_complete_step_before_submit': 'Please complete each step below to display the study results:',
+          'one': '1',
+          'step_1': 'Step 1',
+          'academic_year': 'Academic Year',
+          'academic_year_description': 'Please select the academic year',
+          'two': '2',
+          'step_2': 'Step 2',
+          'program': 'Study Program',
+          'program_description': 'Please select the study program',
+          'three': '3',
+          'step_3': 'Step 3',
+          'grade': 'Grade/Level',
+          'grade_description': 'Please select the grade/level',
+          'four': '4',
+          'step_4': 'Step 4',
+          'month_terms': 'Month/Terms',
+          'month_terms_description': 'Please select the month/terms',
+          'show_result': 'Show Study Result',
+
+          // pull refresh
+          'refreshing_data': 'Refreshing data...',
+          'pull_to_refresh': 'Pull down to reload',
+          'reload_data': 'Refresh data',
+
+          /// =============== FAMILY ===============
+          // Family Profile
+          'father': 'Father',
+          'mother': 'Mother',
+          'your_children': 'Your Children',
+          'your_profile_progress': 'Your Profile Progress',
+          'please_fill_profile': 'Please fill your profile',
+          'update_profile': 'Update Profile',
+          'name_in_khmer': 'Name in Khmer',
+          'name_in_latin': 'Name in Latin',
+          'national_id': 'National ID',
+          'province_city': 'Capital / Province',
+          'district': 'City / District / Khan',
+          'commune': 'Commune / Sangkat',
+          'village': 'Village',
+          'update_success_msg': 'You have successfully updated your profile',
+
+          // Wallet PIN
+          'please_enter_your_pin': 'Please enter your 4-digit code',
+          'incorrect_pin': 'Invalid code, please try again.',
+          'topup': 'Top Up',
+          'history': 'History',
+          'balance': 'Account Balance',
+          'topup_max': 'Top up (Maximum \$100.00)',
+          'dollars': 'USD',
+          'remark_topup_here': 'Additional remarks...',
+          'riel': '៛',
+
+          // Feedback Screen
+          'feeback': 'Feedback',
+          'select_a_program': 'Select a program',
+          'title_feedback': 'Feedback Title',
+          'write_your_feedback': 'Write your feedback here...',
+          'submit_feedback': 'Submit Feedback',
+
+          // Parent Resource
+          'resource': 'Resource',
 
           'signup': 'Sign Up',
           'first_name': 'Firstname',
@@ -167,7 +243,7 @@ class AppTranslations extends Translations {
           'new_password': 'New Password',
           'confirm_new_password': 'Confirm New Password',
 
-          //Home screen
+          // Home screen
           'welcome': 'Welcome',
           'categories': 'Categories',
           'enrolled': 'Enrolled',
@@ -215,7 +291,6 @@ class AppTranslations extends Translations {
           'delete_todolist_msg': 'Are you sure you want to delete this todo list?',
           'no_task': 'No task available',
           'add_description': 'Add Description',
-          'active_course': 'Active Course',
           'expired_course': 'Expired Course',
           'scholarship': 'Scholarship',
 
@@ -244,7 +319,7 @@ class AppTranslations extends Translations {
           'student_code': 'Student Code',
           'feedback': 'Feedback',
           'share_app': 'Share App',
-          'qr_code': 'QR Code',
+          'qr_code': 'Scan to download',
           'our_app': 'Our App',
           'scan_to_download': 'Scan to download',
           'social_media': 'Social Media',
@@ -543,6 +618,83 @@ class AppTranslations extends Translations {
           'classroom': 'ថ្នាក់រៀន',
           'welcome_back': 'សូមស្វាគមន៍មកវិញ!',
           'please_select_class': 'សូមជ្រើសរើសវគ្គសិក្សារបស់អ្នក',
+          'please_select_child': 'សូមជ្រើសរើសកូនៗរបស់អ្នក',
+
+          // SCHOOL CALENDAR
+          'week': 'សប្ដាហ៍',
+          'month': 'ខែ',
+
+          // STUDENT HOMEWORK
+          'expired': 'បានផុតកំណត់',
+          'view_pdf': 'បើកមើល PDF',
+          'audio': 'សម្លេង',
+          'image': 'រូបភាព',
+
+          // Student Course
+          'active_course': 'កំពុងដំណើរការ',
+
+          // Student Study Result
+          'please_complete_step_before_submit': 'សូមបំពេញជំហាននីមួយៗខាងក្រោម ដើម្បីបង្ហាញលទ្ធផលសិក្សា៖',
+          'one': '១',
+          'step_1': 'ជំហានទី ១',
+          'academic_year': 'ឆ្នាំសិក្សា',
+          'academic_year_description': 'សូមជ្រើសរើសឆ្នាំសិក្សា',
+          'two': '២',
+          'step_2': 'ជំហានទី ២',
+          'program': 'កម្មវិធីសិក្សា',
+          'program_description': 'សូមជ្រើសរើសកម្មវិធីសិក្សា',
+          'three': '៣',
+          'step_3': 'ជំហានទី ៣',
+          'grade': 'ថ្នាក់/កម្រិតសិក្សា',
+          'grade_description': 'សូមជ្រើសរើសថ្នាក់/កម្រិតសិក្សា',
+          'four': '៤',
+          'step_4': 'ជំហានទី ៤',
+          'month_terms': 'ខែ/ឆមាស',
+          'month_terms_description': 'សូមជ្រើសរើសខែ/ឆមាស',
+          'show_result': 'បង្ហាញលទ្ធផលសិក្សា',
+
+          // pull refresh
+          'refreshing_data': 'កំពុងទាញយកទិន្នន័យ...',
+          'pull_to_refresh': 'ទាញចុះដើម្បីបង្ហាញថ្មី...',
+          'reload_data': 'បង្ហាញឡើងវិញ',
+
+          /// =============== FAMILY ===============
+          // Family Profile
+          'father': 'ឪពុក',
+          'mother': 'ម្ដាយ',
+          'your_children': 'កូនរបស់អ្នក',
+          'your_profile_progress': 'ដំណើរការប្រវត្តិរូបរបស់អ្នក',
+          'please_fill_profile': 'សូមបំពេញព័ត៌មានផ្ទាល់ខ្លួនរបស់អ្នក',
+          'update_profile': 'កែប្រែប្រវត្តិរូប',
+          'name_in_khmer': 'ឈ្មោះជាភាសាខ្មែរ',
+          'name_in_latin': 'ឈ្មោះជាអក្សរឡាតាំង',
+          'national_id': 'លេខអត្តសញ្ញាណប័ណ្ណ',
+          'province_city': 'រាជធានី / ខេត្ត',
+          'district': 'ក្រុង​​ / ស្រុក / ខណ្ឌ',
+          'commune': 'ឃុំ / សង្កាត់',
+          'village': 'ភូមិ',
+          'update_success_msg': 'អ្នកបានធ្វើបច្ចុប្បន្នភាពប្រវត្តិរូបរបស់អ្នកដោយជោគជ័យ',
+
+          // Wallet PIN
+          'please_enter_your_pin': 'សូមបញ្ចូលលេខកូដ ៤ ខ្ទង់របស់អ្នក',
+          'incorrect_pin': 'លេខកូដមិនត្រឹមត្រូវ សូមព្យាយាមម្តងទៀត',
+          'topup': 'បញ្ចូលទឹកប្រាក់',
+          'history': 'ប្រវត្តិទូទាត់',
+          'balance': 'សមតុល្យគណនី',
+          'topup_max': 'បញ្ចូលទឹកប្រាក់ (អតិបរមា \$100.00)',
+          'dollars': 'ដុល្លារ',
+          'remark_topup_here': 'បញ្ជាក់បន្ថែមនៅទីនេះ...',
+          'riel': 'រៀល',
+
+          // Feedback Screen
+          'feeback': 'ផ្តល់មតិយោបល់',
+          'select_a_program': 'ជ្រើសរើសកម្មវិធីសិក្សា',
+          'title_feedback': 'ចំណងជើងមតិយោបល់',
+          'write_your_feedback': 'សរសេរមតិយោបល់...',
+          'submit_feedback': 'បញ្ជូនមតិយោបល់',
+
+          // Parent Resource
+          'resource': 'ធនធានសិក្សា',
 
           'password': 'ពាក្យសម្ងាត់',
           'signup': 'ចុះឈ្មោះ',
@@ -593,7 +745,7 @@ class AppTranslations extends Translations {
           'release_date': 'បានចេញផ្សាយ',
 
           // My Learning scree
-          'my_course': 'វគ្គសិក្សា',
+          'my_course': 'វគ្គសិក្សាខ្ញុំ',
           'my_menu': 'បញ្ជីរបស់ខ្ញុំ',
           'favorite': 'ចូលចិត្ត',
           'your_favorite': 'វគ្គសិក្សាបានចូលចិត្ត​',
@@ -633,7 +785,6 @@ class AppTranslations extends Translations {
           'delete_todolist_msg': 'តើអ្នកប្រាកដជាចង់លុបកិច្ចការនេះមែនទេ?',
           'no_task': 'មិនមានកិច្ចការ',
           'add_description': 'បន្ថែមការពិពណ៌នា',
-          'active_course': 'វគ្គសិក្សាបច្ចុប្បន្ន',
           'expired_course': 'បានផុតកំណត់',
           'scholarship': 'អាហារូបករណ៍',
 
@@ -662,7 +813,7 @@ class AppTranslations extends Translations {
           'student_code': 'លេខកូដសិស្ស',
           'feedback': 'មតិកែលម្អ',
           'share_app': 'ចែករំលែកកម្មវិធី',
-          'qr_code': 'QR Code',
+          'qr_code': 'ស្កេនទាញយកកម្មវិធី',
           'our_app': 'កម្មវិធីរបស់ពួកយើង',
           'scan_to_download': 'ស្កេនដើម្បីទាញយក',
           'social_media': 'បណ្ដាញសង្គម',
@@ -960,6 +1111,82 @@ class AppTranslations extends Translations {
           'classroom': '教室',
           'welcome_back': '欢迎回来！',
           'please_select_class': '请选择您的课程',
+          'please_select_child': 'សូមជ្រើសរើសកូនៗរបស់អ្នក',
+
+          // SCHOOL CALENDAR
+          'week': '星期',
+          'month': '月',
+
+          // STUDENT HOMEWORK
+          'expired': '已到期',
+          'view_pdf': '查看PDF',
+          'audio': '音频',
+          'image': '图片',
+
+          'active_course': '进行中',
+
+          // Student Study Result
+          'please_complete_step_before_submit': '请完成以下各个步骤以显示学习成绩：',
+          'one': '1',
+          'step_1': '第一步',
+          'academic_year': '学年',
+          'academic_year_description': '请选择学年',
+          'two': '2',
+          'step_2': '第二步',
+          'program': '学习项目 / 课程',
+          'program_description': '请选择学习项目',
+          'three': '3',
+          'step_3': '第三步',
+          'grade': '年级 / 级别',
+          'grade_description': '请选择年级/级别',
+          'four': '4',
+          'step_4': '第四步',
+          'month_terms': '月份 / 学期',
+          'month_terms_description': '请选择月份/学期',
+          'show_result': '显示研究结果',
+
+          // pull refresh
+          'refreshing_data': '正在刷新数据...',
+          'pull_to_refresh': '下拉刷新',
+          'reload_data': '重播数据',
+
+          /// =============== FAMILY ===============
+          // Family Profile
+          "father": "父亲",
+          "mother": "母亲",
+          "your_children": "您的孩子",
+          "your_profile_progress": "启动你的个人信息",
+          "please_fill_profile": "请填写你的个人信息",
+          "update_profile": "更新个人信息",
+          'name_in_khmer': '柬文名',
+          'name_in_latin': '英文名',
+          'national_id': '身份证号',
+          'province_city': '首都/省',
+          'district': '市/县/区',
+          'commune': '镇/分区',
+          'village': '村',
+          'update_success_msg': '您已成功更新个人资料',
+
+          // Wallet PIN
+          'please_enter_your_pin': 'សូមបញ្ចូលលេខកូដ ៤ ខ្ទង់របស់អ្នក',
+          'incorrect_pin': 'លេខកូដមិនត្រឹមត្រូវ សូមព្យាយាមម្តងទៀត',
+          'topup': 'បញ្ចូលទឹកប្រាក់',
+          'history': 'ប្រវត្តិទូទាត់',
+          'balance': 'សមតុល្យគណនី',
+          'topup_max': 'បញ្ចូលទឹកប្រាក់ (អតិបរមា \$100.00)',
+          'dollars': 'ដុល្លារ',
+          'remark_topup_here': 'បញ្ជាក់បន្ថែមនៅទីនេះ...',
+          'riel': 'រៀល',
+
+          // Feedback Screen
+          'feeback': 'Feedback',
+          'select_a_program': 'Select a program',
+          'title_feedback': 'Feedback Title',
+          'write_your_feedback': 'Write your feedback here...',
+          'submit_feedback': 'Submit Feedback',
+
+          // Parent Resource
+          'resource': 'Resource',
 
           'signup': '注册',
           'first_name': '名字',
@@ -1049,7 +1276,6 @@ class AppTranslations extends Translations {
           'delete_todolist_msg': '您确定要删除此待办事项吗？',
           'no_task': '暂无任务',
           'add_description': '添加描述',
-          'active_course': '当前课程',
           'expired_course': '已过期课程',
           'scholarship': '奖学金',
 

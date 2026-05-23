@@ -2,6 +2,7 @@ import 'package:beltei_is_app/models/accounts/student/attendance/student_attenda
 import 'package:beltei_is_app/models/accounts/student/attendance/student_attendance_report_model.dart';
 import 'package:beltei_is_app/services/base_api_service.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class StudentAttendanceController extends GetxController {
   Rx<StudentAttendanceModel> studentAttendance = StudentAttendanceModel().obs;
@@ -53,6 +54,56 @@ class StudentAttendanceController extends GetxController {
         method: Method.get,
         query: {
           'date': '$selectedDate',
+          'class_id': classId,
+          'report': '$reportType',
+        },
+      );
+      studentAttendanceReport.value = StudentAttendanceReportModel.fromJson(response);
+    } catch (e) {
+      reportErrorMessage.value = 'somethingWrong'.tr;
+    } finally {
+      reportIsLoading(false);
+    }
+  }
+
+  // ===============================
+  // GET STUDENT ATTENDANCE
+  // ===============================
+  Future<void> fetchParentAttendance(String studentId) async {
+    reportIsLoading(true);
+    try {
+      String formattedDate = DateFormat('yyyy-MM-dd').format(selectedDate.value);
+
+      final response = await BaseApiService().requests(
+        endpoint: 'accounts/get-attendance',
+        baseUrl: BaseUrl.parent,
+        method: Method.get,
+        query: {
+          'date': formattedDate,
+          'student_id': studentId,
+        },
+      );
+      studentAttendance.value = StudentAttendanceModel.fromJson(response);
+    } catch (e) {
+      reportErrorMessage.value = 'somethingWrong'.tr;
+    } finally {
+      reportIsLoading(false);
+    }
+  }
+
+  // ===============================
+  // GET STUDENT ATTENDANCE
+  // ===============================
+  Future<void> fetchParentAttendanceReport(String studentId, String classId) async {
+    reportIsLoading(true);
+    try {
+      final response = await BaseApiService().requests(
+        endpoint: 'accounts/get-class-attendance',
+        baseUrl: BaseUrl.parent,
+        method: Method.get,
+        query: {
+          'date': '$selectedDate',
+          'student_id': studentId,
           'class_id': classId,
           'report': '$reportType',
         },

@@ -384,7 +384,7 @@ Widget _iconMenusWidget({
                           : Text(
                               categoryTitle!.tr,
                               style: TextStyle(
-                                fontFamily: Get.locale!.languageCode == 'km' ? AppFontStyle().fontRegular : AppFontStyle().fontMedium,
+                                fontFamily:  AppFontStyle().fontMedium,
                                 fontSize: AppFontSize(context).subNormalSize - (Get.locale!.languageCode == 'km' ? 0 : 1),
                                 color: isElearning == true ? AppColor().lightCard : AppTheme().textTheme.withOpacity(.9),
                                 height: 1.2,
@@ -422,7 +422,7 @@ Widget _iconMenusWidget({
                         : Text(
                             categoryTitle!.tr,
                             style: TextStyle(
-                              fontFamily: Get.locale!.languageCode == 'km' ? AppFontStyle().fontRegular : AppFontStyle().fontMedium,
+                              fontFamily: AppFontStyle().fontMedium,
                               fontSize: AppFontSize(context).subNormalSize,
                               color: isElearning == true ? AppColor().lightCard : AppTheme().textTheme.withOpacity(.9),
                               height: 1.2,

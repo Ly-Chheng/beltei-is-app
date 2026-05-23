@@ -242,7 +242,7 @@ class _QuizReviewScreenState extends State<QuizReviewScreen> {
                       if (review.image != null && review.image!.isNotEmpty)
                         Center(
                           child: GestureDetector(
-                            onTap: () => Get.to(() => FullScreenImage(imageUrl: review.image ?? '', typeImage: '')),
+                            onTap: () => showFullScreenImage(review.image.toString(), ''),
                             child: customImageView(imageUrl: review.image ?? '', height: 200, width: 200, radius: 8, borderRadius: 8),
                           ),
                         ),
@@ -283,7 +283,7 @@ class _QuizReviewScreenState extends State<QuizReviewScreen> {
                                   children: [
                                     if (image.isNotEmpty)
                                       GestureDetector(
-                                        onTap: () => Get.to(() => FullScreenImage(imageUrl: image, typeImage: '')),
+                                        onTap: () => showFullScreenImage(image.toString(), ''),
                                         child: customImageView(imageUrl: image, height: 100, width: 100, radius: 8, borderRadius: 8),
                                       ),
                                     if (image.isNotEmpty) SizedBox(height: 10),
@@ -347,7 +347,7 @@ class _QuizReviewScreenState extends State<QuizReviewScreen> {
                                   children: [
                                     if (image.isNotEmpty)
                                       GestureDetector(
-                                        onTap: () => Get.to(() => FullScreenImage(imageUrl: image, typeImage: '')),
+                                        onTap: () => showFullScreenImage(image.toString(), ''),
                                         child: customImageView(imageUrl: image, height: 100, width: 100, radius: 8, borderRadius: 8),
                                       ),
                                     if (image.isNotEmpty && optionsAnswer.titleOption != null) SizedBox(height: 10),
@@ -403,7 +403,7 @@ class _QuizReviewScreenState extends State<QuizReviewScreen> {
                                   children: [
                                     if (image.isNotEmpty)
                                       GestureDetector(
-                                        onTap: () => Get.to(() => FullScreenImage(imageUrl: image, typeImage: '')),
+                                        onTap: () => showFullScreenImage(image.toString(), ''),
                                         child: customImageView(imageUrl: image, height: 100, width: 100, radius: 8, borderRadius: 8),
                                       ),
                                     if (image.isNotEmpty && studentAnswer?.titleOption != null) SizedBox(height: 10),
@@ -466,7 +466,7 @@ class _QuizReviewScreenState extends State<QuizReviewScreen> {
                                         children: [
                                           if (imageLeft.isNotEmpty)
                                             GestureDetector(
-                                              onTap: () => Get.to(() => FullScreenImage(imageUrl: imageLeft, typeImage: '')),
+                                              onTap: () => showFullScreenImage(imageLeft.toString(), ''),
                                               child: customImageView(imageUrl: imageLeft, height: 100, width: 100, radius: 8, borderRadius: 8),
                                             ),
                                           if (imageLeft.isNotEmpty) SizedBox(height: 10),
@@ -554,7 +554,7 @@ class _QuizReviewScreenState extends State<QuizReviewScreen> {
                                         children: [
                                           if (imageLeft.isNotEmpty)
                                             GestureDetector(
-                                              onTap: () => Get.to(() => FullScreenImage(imageUrl: imageLeft, typeImage: '')),
+                                              onTap: () => showFullScreenImage(imageLeft.toString(), ''),
                                               child: customImageView(imageUrl: imageLeft, height: 100, width: 100, radius: 8, borderRadius: 8),
                                             ),
                                           if (imageLeft.isNotEmpty) SizedBox(height: 10),
@@ -659,7 +659,7 @@ class _QuizReviewScreenState extends State<QuizReviewScreen> {
                                         children: [
                                           if (optionsAnswer.imageLeft != null && optionsAnswer.imageLeft!.isNotEmpty)
                                             GestureDetector(
-                                              onTap: () => Get.to(() => FullScreenImage(imageUrl: optionsAnswer.imageLeft!, typeImage: '')),
+                                              onTap: () => showFullScreenImage(optionsAnswer.imageLeft.toString(), ''),
                                               child: customImageView(imageUrl: optionsAnswer.imageLeft!, height: 100, width: 100, radius: 8, borderRadius: 8),
                                             ),
                                           if (optionsAnswer.imageLeft != null && optionsAnswer.imageLeft!.isNotEmpty) SizedBox(height: 10),

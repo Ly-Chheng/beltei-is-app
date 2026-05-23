@@ -110,6 +110,7 @@ Widget _buildRolesAccountButton(BuildContext context, Map<String, dynamic> roleA
                 fontFamily: AppFontStyle().fontMedium,
                 fontSize: AppFontSize(context).normalTextSize,
                 color: AppColor().lightCard,
+                letterSpacing: 0,
               ),
             ),
           ],
@@ -123,7 +124,7 @@ Widget buildTextLabel(BuildContext context, String labelText, {bool isWelcome = 
   return Text(
     labelText,
     style: TextStyle(
-      fontFamily: isWelcome ? AppFontStyle().fontMedium : AppFontStyle().fontRegular,
+      fontFamily: isWelcome ? AppFontStyle().fontBold : AppFontStyle().fontRegular,
       fontSize: isWelcome ? AppFontSize(context).titleSize : AppFontSize(context).normalTextSize,
       color: isWelcome ? AppColor().hoverPrimaryColor : AppColor().secondaryText,
     ),

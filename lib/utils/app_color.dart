@@ -9,7 +9,7 @@ class AppColor {
   // light colors
   Color lightBackgroundColor = const Color(0xFFF9F9F9);
   Color lightCard = const Color(0xFFFFFFFF);
-  Color lightText = const Color(0xFF212121);
+  Color lightText = const Color(0xFF1E293B);
   Color lightBorder = const Color(0xFFF0F2F6);
   Color lightActive = const Color(0xFFF1F9FF);
   Color lightSkeletonBaseColor = const Color(0xFFF0F2F6);
@@ -24,7 +24,7 @@ class AppColor {
   Color darkSkeletonBaseColor = const Color(0xFF404040);
   Color darkSkeletonHighlightColor = Colors.grey[700]!;
   // other​ secondary
-  Color secondaryText = const Color(0xFFAAAAAA);
+  Color secondaryText = const Color(0xFF64748B);
   Color lightDisableColor = const Color(0xFFEEEEEE);
   Color darkDisableColor = const Color(0xFF525252);
   Color darkDisableDarkerColor = const Color.fromARGB(255, 65, 65, 65);

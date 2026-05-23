@@ -42,7 +42,7 @@ Widget multipleChoice(
               children: [
                 if (image.isNotEmpty)
                   GestureDetector(
-                    onTap: () => Get.to(() => FullScreenImage(imageUrl: question.options![optIndex].imageLeft.toString(), typeImage: '')),
+                    onTap: () => showFullScreenImage(question.options![optIndex].imageLeft.toString(), ''),
                     child: customImageView(
                       imageUrl: question.options![optIndex].imageLeft ?? '',
                       height: 100,

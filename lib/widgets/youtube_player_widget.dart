@@ -14,16 +14,16 @@ class _YoutubePlayerWidgetState extends State<YoutubePlayerWidget> {
   @override
   void initState() {
     super.initState();
-    final videoId = YoutubePlayerController.convertUrlToId(widget.videoUrl) ?? widget.videoUrl;
+
     _controller = YoutubePlayerController(
       params: const YoutubePlayerParams(
         showFullscreenButton: true,
-        origin: 'https://www.youtube-nocookie.com',
-        playsInline: true,
+        mute: false,
+        showControls: true,
         enableJavaScript: true,
+        origin: 'https://www.youtube-nocookie.com',
       ),
-    );
-    _controller?.cueVideoById(videoId: videoId, startSeconds: 0);
+    )..cueVideoById(videoId: widget.videoUrl);
   }
 
   @override
@@ -34,14 +34,9 @@ class _YoutubePlayerWidgetState extends State<YoutubePlayerWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        YoutubePlayer(
-          controller: _controller!,
-          aspectRatio: 16 / 9,
-        ),
-      ],
+    return YoutubePlayer(
+      controller: _controller!,
+      aspectRatio: 16 / 9,
     );
   }
 }

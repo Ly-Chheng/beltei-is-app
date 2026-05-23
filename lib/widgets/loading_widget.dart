@@ -91,16 +91,6 @@ Widget loadingWidget(BuildContext context) {
     ),
   );
 }
-// Widget loadingWidget(BuildContext context) {
-//   return Center(
-//     child: CircularProgressIndicator(
-//       strokeWidth: 6,
-//       backgroundColor: AppColor().secondaryText.withOpacity(0.2),
-//       strokeCap: StrokeCap.round,
-//       color: AppColor().primaryColor,
-//     ),
-//   );
-// }
 
 void showLoadingDialog() {
   Get.dialog(

@@ -24,9 +24,10 @@ class DarkModeView extends GetView<DarkModeController> {
             child: Text(
               'dark_mode'.tr,
               style: TextStyle(
-                fontFamily: AppFontStyle().fontRegular,
+                fontFamily: AppFontStyle().fontMedium,
                 fontSize: AppFontSize(context).normalTextSize,
                 color: AppTheme().textTheme,
+                letterSpacing: 0,
               ),
             ),
           ),

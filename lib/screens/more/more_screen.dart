@@ -8,6 +8,7 @@ import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
 import 'package:beltei_is_app/utils/change_language.dart';
 import 'package:beltei_is_app/utils/dark_mode.dart';
+import 'package:beltei_is_app/widgets/custom_appbar_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -112,20 +113,10 @@ class _MoreScreenState extends State<MoreScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: AppColor().primaryColor,
-        title: Text(
-          'more'.tr,
-          style: TextStyle(
-            color: AppColor().lightCard,
-            fontSize: AppFontSize(context).subTitleSize,
-            fontFamily: AppFontStyle().fontBold,
-          ),
-        ),
-        automaticallyImplyLeading: false,
-        scrolledUnderElevation: 2,
-        elevation: 2,
+      appBar: customAppBar(
+        title: 'more'.tr,
+        isLeading: false,
+        context: context,
       ),
       body: ListView(
         padding: EdgeInsets.all(context.isTablet ? 20 : 12),
@@ -183,7 +174,6 @@ class _MoreScreenState extends State<MoreScreen> {
     Widget? routeName,
   ) {
     Color borderColor = [4, 7, 10].contains(id) ? Colors.transparent : Theme.of(context).highlightColor;
-    String currentLang = Get.locale!.languageCode;
 
     return CupertinoButton(
       onPressed: id == 6 ? null : () => _onTapListItemSettings(context, id, icon, title, routeName),
@@ -203,14 +193,13 @@ class _MoreScreenState extends State<MoreScreen> {
             Icon(icon, color: AppColor().secondaryColor, size: 26),
             const SizedBox(width: 15),
             Expanded(
-              child: Text(
-                title.tr,
-                style: TextStyle(
-                  fontFamily: (currentLang == 'km' && id == 10) ? AppFonts().fontEngRegular : AppFontStyle().fontRegular,
-                  fontSize: AppFontSize(context).normalTextSize,
-                  color: AppTheme().textTheme,
-                ),
-              ),
+              child: Text(title.tr,
+                  style: TextStyle(
+                    fontFamily: AppFontStyle().fontMedium,
+                    fontSize: AppFontSize(context).normalTextSize,
+                    color: AppTheme().textTheme,
+                    letterSpacing: 0,
+                  )),
             ),
             if (id == 6)
               Switch.adaptive(

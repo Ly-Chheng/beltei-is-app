@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:beltei_is_app/widgets/custom_appbar_widget.dart';
 import 'package:path/path.dart' as path;
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
@@ -100,17 +101,7 @@ class _PdfViewWidgetState extends State<PdfViewWidget> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
-        title: Text(widget.title,
-            style: TextStyle(
-              color: AppColor().lightCard,
-              fontSize: AppFontSize(context).subTitleSize,
-              fontFamily: AppFontStyle().fontMedium,
-            )),
-        iconTheme: IconThemeData(color: AppColor().lightCard),
-        backgroundColor: AppColor().primaryColor,
-        centerTitle: false,
-      ),
+      appBar: customAppBar(title: widget.title, context: context),
       body: SafeArea(
         child: filePath == null
             ? Padding(

@@ -27,9 +27,10 @@ class ChangeLanguageView extends GetView<ChangeLanguageController> {
                   child: Text(
                     'change_language'.tr,
                     style: TextStyle(
-                      fontFamily: AppFontStyle().fontRegular,
+                      fontFamily: AppFontStyle().fontMedium,
                       fontSize: AppFontSize(context).normalTextSize,
                       color: AppTheme().textTheme,
+                      letterSpacing: 0,
                     ),
                   ),
                 ),

@@ -29,7 +29,7 @@ class BannerModel {
 
 class Data {
   int? id;
-  int? orderby;
+  String? orderby;
   String? images;
 
   Data({this.id, this.orderby, this.images});

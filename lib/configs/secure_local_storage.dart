@@ -17,7 +17,7 @@ class SecureLocalStorage {
   final FlutterSecureStorage storage = const FlutterSecureStorage();
   bool _initialized = false;
   String? _deviceIdCache;
-  String version = "1";
+  String version = '1';
   late EncryptionHelper crypto;
 
   /// Ensure initialization before any read/write
@@ -141,11 +141,11 @@ class SecureLocalStorage {
     try {
       final info = await deviceInfo.deviceInfo;
       if (info is AndroidDeviceInfo) return info.id;
-      if (info is IosDeviceInfo) return info.identifierForVendor ?? "";
+      if (info is IosDeviceInfo) return info.identifierForVendor ?? '';
     } catch (e) {
-      debugPrint("DeviceId error: $e");
+      debugPrint('DeviceId error: $e');
     }
-    return "unknown_device";
+    return 'unknown_device';
   }
 
   AndroidOptions _getAndroidOptions() => const AndroidOptions(
@@ -162,8 +162,8 @@ class SecureLocalStorage {
     final storedVersion = await read(AppKeys.KEY_ROTATION_VERSION);
     if (storedVersion != AppKeys.KEY_ROTATION_VERSION) {
       // Delete old tokens
-      await delete("access_token");
-      await delete("refresh_token");
+      await delete('access_token');
+      await delete('refresh_token');
 
       // Update stored version
       await write(AppKeys.KEY_ROTATION_VERSION, AppKeys.KEY_ROTATION_VERSION);

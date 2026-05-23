@@ -66,6 +66,7 @@ class NewsController extends GetxController {
         method: Method.get,
       );
       final model = NewsCategoryModel.fromJson(response);
+      print(response);
       _newCategoriesCache[lang] = model;
       newCategoriesList.value = model;
 
@@ -74,6 +75,7 @@ class NewsController extends GetxController {
       final cateLang = model.data?.first.acceptLanguage ?? 'kh';
       await fetchNews(cateId, page.value, cateLang);
     } catch (e) {
+      print(e);
       newsCateErrorMessage('something_went_wrong'.tr);
     } finally {
       newsCateIsLoading(false);

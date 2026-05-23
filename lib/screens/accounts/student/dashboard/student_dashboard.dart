@@ -1,11 +1,13 @@
+import 'package:beltei_is_app/controllers/accounts/parent/wallet/wallet_pin_controller.dart';
 import 'package:beltei_is_app/controllers/accounts/profile/profile_controller.dart';
 import 'package:beltei_is_app/controllers/auth/auth_controller.dart';
 import 'package:beltei_is_app/controllers/global/global_controller.dart';
 import 'package:beltei_is_app/screens/accounts/student/dashboard/classroom_data.dart';
 import 'package:beltei_is_app/screens/accounts/widget/appbar_widget.dart';
-import 'package:beltei_is_app/screens/accounts/widget/menus_card.dart';
+import 'package:beltei_is_app/screens/accounts/widget/dashboard_icons.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -50,7 +52,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
             return AppBar(
               title: buildUserProfile(context, fullname ?? '', idCard, profile),
-              actions: [buildIconsSettings(context, () => authCon.logout())],
+              actions: [buildIconsSettings(context, () => Get.toNamed('/student/setting'))],
               toolbarHeight: 100,
               automaticallyImplyLeading: false,
               backgroundColor: AppColor().primaryColor,
@@ -89,8 +91,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
                       final iconMenu = menus['image'] ?? '';
                       final labelMenu = menus['label'] ?? '';
                       final routeName = menus['routeName'] ?? '';
+                      final nextRoute = menus['nextRoute'] ?? '/';
 
-                      return buildIconsCard(context, iconMenu, labelMenu, routeName);
+                      return dashboardIcons(context, iconMenu, labelMenu, routeName, nextRoute);
                     })
                   ],
                 ),

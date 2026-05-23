@@ -3,6 +3,7 @@ import 'package:beltei_is_app/screens/menus/school_program/school_program_detail
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
 import 'package:beltei_is_app/widgets/custom_appbar_widget.dart';
+import 'package:beltei_is_app/widgets/custom_refresh_data_widget.dart';
 import 'package:beltei_is_app/widgets/custom_view_image.dart';
 import 'package:beltei_is_app/widgets/loading_widget.dart';
 import 'package:beltei_is_app/widgets/no_data_widget.dart';
@@ -37,10 +38,7 @@ class _SchoolProgramScreenState extends State<SchoolProgramScreen> {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
       // APP BAR
-      appBar: customAppBar(
-        title: 'main_program'.tr,
-        context: context,
-      ),
+      appBar: customAppBar(title: 'main_program'.tr, context: context),
 
       // BODY SECTION
       body: Obx(() {
@@ -54,11 +52,8 @@ class _SchoolProgramScreenState extends State<SchoolProgramScreen> {
         if (statusCode == 404 || data == null || data.isEmpty) {
           return noDataWidget(context);
         }
-        return RefreshIndicator(
+        return CustomRefreshDataWidget(
           onRefresh: _refresh,
-          backgroundColor: AppColor().primaryColor,
-          color: AppColor().lightCard,
-          strokeWidth: 3,
           child: ListView(
             padding: EdgeInsets.all(10),
             children: [

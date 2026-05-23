@@ -4,7 +4,6 @@ import 'package:beltei_is_app/widgets/custom_view_image.dart';
 import 'package:beltei_is_app/widgets/fullscreen_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:beltei_is_app/models/menus/elearning/quizzes/quiz_question_model.dart';
-import 'package:get/get.dart';
 import 'package:latext/latext.dart';
 
 Widget buildMatching(
@@ -194,7 +193,7 @@ class _MatchingLineWidgetState extends State<MatchingLineWidget> {
                             children: [
                               if (widget.optionsA != null && widget.optionsA!.length > i && widget.optionsA![i].imageLeft != null)
                                 GestureDetector(
-                                  onTap: () => Get.to(() => FullScreenImage(imageUrl: widget.optionsA![i].imageLeft.toString(), typeImage: '')),
+                                  onTap: () => showFullScreenImage(widget.optionsA![i].imageLeft.toString(), ''),
                                   child: customImageView(
                                     imageUrl: widget.optionsA![i].imageLeft ?? '',
                                     height: 100,
@@ -258,7 +257,7 @@ class _MatchingLineWidgetState extends State<MatchingLineWidget> {
                             children: [
                               if (widget.optionsB != null && widget.optionsB!.length > i && widget.optionsB![i].imageRight != null)
                                 GestureDetector(
-                                  onTap: () => Get.to(() => FullScreenImage(imageUrl: widget.optionsB![i].imageRight.toString(), typeImage: '')),
+                                  onTap: () => showFullScreenImage(widget.optionsB![i].imageRight.toString(), ''),
                                   child: customImageView(
                                     imageUrl: widget.optionsB![i].imageRight ?? '',
                                     height: 100,

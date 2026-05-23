@@ -1,6 +1,6 @@
-import 'package:beltei_is_app/controllers/accounts/student/class_schedule/student_class_schedule_controller.dart';
+import 'package:beltei_is_app/controllers/accounts/student/classSchedule/student_class_schedule_controller.dart';
 import 'package:beltei_is_app/controllers/global/global_controller.dart';
-import 'package:beltei_is_app/models/accounts/student/class_schedule/student_class_schedule_model.dart';
+import 'package:beltei_is_app/models/accounts/student/classSchedule/student_class_schedule_model.dart';
 import 'package:beltei_is_app/utils/app_color.dart';
 import 'package:beltei_is_app/utils/app_fonts.dart';
 import 'package:beltei_is_app/widgets/custom_appbar_widget.dart';
@@ -8,29 +8,35 @@ import 'package:beltei_is_app/widgets/loading_widget.dart';
 import 'package:beltei_is_app/widgets/no_data_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart' hide Data;
 import 'package:table_calendar/table_calendar.dart';
 
-class StudentClassScheduleScreen extends StatefulWidget {
-  const StudentClassScheduleScreen({super.key});
+class ParentClassScheduleScreen extends StatefulWidget {
+  const ParentClassScheduleScreen({super.key});
 
   @override
-  State<StudentClassScheduleScreen> createState() => _StudentClassScheduleScreenState();
+  State<ParentClassScheduleScreen> createState() => _ParentClassScheduleScreenState();
 }
 
-class _StudentClassScheduleScreenState extends State<StudentClassScheduleScreen> {
+class _ParentClassScheduleScreenState extends State<ParentClassScheduleScreen> {
   final stuClassScheduleCon = Get.put(StudentClassScheduleController());
   final globalCon = Get.put(GlobalController());
 
   @override
   void initState() {
-    stuClassScheduleCon.fetchStudentClassSchedule(indexDay: 1, classId: globalCon.classId.value);
     super.initState();
+    final accountId = GetStorage().read('accountId');
+    if (accountId == 0) {
+      stuClassScheduleCon.fetchStudentClassSchedule(indexDay: 1, classId: globalCon.classId.value);
+    } else {
+      stuClassScheduleCon.fetchParentClassSchedule(indexDay: 1, classId: globalCon.classId.value);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: customAppBar(title: 'class_schedule'.tr, context: context),
+      appBar: customAppBar(title: "${'class_schedule'.tr} - ${globalCon.className.value}", context: context),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

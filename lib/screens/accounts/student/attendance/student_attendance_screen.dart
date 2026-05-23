@@ -27,6 +27,16 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
   }
 
   Color _getStatusColor(String? status) {
+    DateTime now = DateTime.now();
+    DateTime today = DateTime(now.year, now.month, now.day);
+
+    DateTime selected = _studentAttendanceCon.selectedDate.value;
+    DateTime selectedDateOnly = DateTime(selected.year, selected.month, selected.day);
+
+    if (selectedDateOnly.isAfter(today)) {
+      return Colors.grey.shade600;
+    }
+
     switch (status?.toLowerCase()) {
       case 'present':
         return AppColor().successColor;
@@ -42,6 +52,16 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
   }
 
   IconData _getStatusIcon(String? status) {
+    DateTime now = DateTime.now();
+    DateTime today = DateTime(now.year, now.month, now.day);
+
+    DateTime selected = _studentAttendanceCon.selectedDate.value;
+    DateTime selectedDateOnly = DateTime(selected.year, selected.month, selected.day);
+
+    if (selectedDateOnly.isAfter(today)) {
+      return Icons.info_rounded;
+    }
+
     switch (status?.toLowerCase()) {
       case 'present':
         return Icons.check_circle_rounded;
@@ -57,17 +77,27 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
   }
 
   String _getStatusLabel(String? status) {
+    DateTime now = DateTime.now();
+    DateTime today = DateTime(now.year, now.month, now.day);
+
+    DateTime selected = _studentAttendanceCon.selectedDate.value;
+    DateTime selectedDateOnly = DateTime(selected.year, selected.month, selected.day);
+
+    if (selectedDateOnly.isAfter(today)) {
+      return "no_attendance".tr;
+    }
+
     switch (status?.toLowerCase()) {
       case 'present':
-        return "present".tr; // Present
+        return "present".tr;
       case 'late':
-        return "late".tr; // Late
+        return "late".tr;
       case 'absent':
-        return "absent".tr; // Absent
+        return "absent".tr;
       case 'permission':
-        return "permission".tr; // Permission
+        return "permission".tr;
       default:
-        return "no_attendance".tr; // N/A / Pending
+        return "no_attendance".tr;
     }
   }
 
@@ -106,11 +136,14 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                     rowHeight: 45,
                     headerStyle: HeaderStyle(
                       formatButtonVisible: false,
-                      titleCentered: false,
+                      leftChevronVisible: false,
+                      rightChevronVisible: false,
+                      titleCentered: true,
                       titleTextStyle: TextStyle(
-                        color: AppColor().primaryColor,
-                        fontSize: AppFontSize(context).descriptionLargeSize,
+                        color: AppTheme().textTheme,
+                        fontSize: AppFontSize(context).normalTextSize - 1,
                         fontFamily: AppFontStyle().fontMedium,
+                        letterSpacing: 0,
                       ),
                       leftChevronIcon: Icon(Icons.chevron_left, color: AppTheme().textTheme),
                       rightChevronIcon: Icon(Icons.chevron_right, color: AppTheme().textTheme),

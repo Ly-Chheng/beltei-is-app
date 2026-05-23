@@ -4,7 +4,6 @@ import 'package:beltei_is_app/widgets/custom_view_image.dart';
 import 'package:beltei_is_app/widgets/fullscreen_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:beltei_is_app/models/menus/elearning/quizzes/quiz_question_model.dart';
-import 'package:get/get.dart';
 import 'package:latext/latext.dart';
 
 Widget buildOrdering(BuildContext context, int index, Data question, Function handleSelectAnswer, Map<int, dynamic> selectedAnswers) {
@@ -43,7 +42,7 @@ Widget buildOrdering(BuildContext context, int index, Data question, Function ha
                       children: [
                         if (question.options![i].imageLeft != null)
                           GestureDetector(
-                            onTap: () => Get.to(() => FullScreenImage(imageUrl: question.options![i].imageLeft.toString(), typeImage: '')),
+                            onTap: () => showFullScreenImage(question.options![i].imageLeft.toString(), ''),
                             child: customImageView(
                               imageUrl: question.options![i].imageLeft ?? '',
                               height: 100,
